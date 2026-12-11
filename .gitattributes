@@ -3,3 +3,4 @@
 # Downloaded TED notices: keep the bytes exactly as the API served them, so the
 # evaluation runs on the same input everywhere.
 corpus/notices/*.xml -text
+corpus/crafted/*.xml -text
