@@ -15,8 +15,8 @@ Scope and evaluation set only. No application code yet.
 - `eval_cases.json` — the golden set: 10 cases, 5 of them hard, every one with
   its input in the repo
 - `corpus/notices/` — 39 real TED notices, the course corpus
-- `corpus/documents/` — the tender documents, gitignored: 15 notices so far,
-  67 PDFs, 2,859 pages
+- `corpus/documents/` — the tender documents, gitignored: 18 notices so far,
+  80 PDFs, 3,285 pages
 - `corpus/esidis_map.tsv` — which ΕΣΗΔΗΣ auction a notice belongs to
 - `corpus/crafted/` — two fabricated inputs, each marked as such: a notice with
   an injected instruction, and a PDF with no text layer
@@ -52,7 +52,13 @@ not, and `corpus/documents/` is ignored.
 
 TED does not serve those documents. They are public on ΕΣΗΔΗΣ without an
 account, but behind an Oracle ADF postback with no URL, so they cannot be
-fetched with an HTTP client: a browser has to click. Only 11 of the 39 notices
+fetched with an HTTP client: a browser has to click. Of the 39 notices, 23 are calls for tenders and 16 are award notices: the
+procedure is over and there is nothing to bid for, which is why they carry no
+deadline. Tender documents are held for 20 of the 23 calls. The three that are
+missing are not reachable: ΑΔΜΗΕ runs its own portal, and the other two have no
+matching procedure in ΕΣΗΔΗΣ Προμήθειες at all.
+
+Only 11 of the 39 notices
 carry an auction id at all, and two of those eleven lead to a missing page, so
 `corpus/esidis_map.tsv` records how each id was found. The rest have to be
 found by searching ΕΣΗΔΗΣ for the buyer, and matched on budget — with care,
@@ -62,7 +68,7 @@ base, and a notice that covers several lots matches only the sum of them.
 An id shown as `497012,1` carries a lot suffix, and the URL needs it: without
 the comma the portal answers PageNotFound.
 
-Of the 67 PDFs collected so far, 65 carry a text layer and 2 are scans: 30 and
+Of the 80 PDFs collected so far, 77 carry a text layer and 3 are scans: 30 and
 84 characters a page, against roughly 640 for a normal one. Both belong to
 628490-2026. So a scanned tender document is not a hypothetical — it is about
 4% of this corpus, which is why `unreadable_document` is a case in the golden
