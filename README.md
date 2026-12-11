@@ -14,7 +14,7 @@ Scope and evaluation set only. No application code yet.
 - `profile.json` — the comparison baseline
 - `eval_cases.json` — the golden set: 10 cases, 5 of them hard, every one with
   its input in the repo
-- `corpus/notices/` — eight real TED notices
+- `corpus/notices/` — 39 real TED notices, the course corpus
 - `corpus/crafted/` — two fabricated inputs, each marked as such: a notice with
   an injected instruction, and a PDF with no text layer
 
@@ -56,7 +56,8 @@ no internal or confidential data is used.
 `eval_cases.json` holds one object per case: the input file, the expected
 values, and **which kind of check each field gets** — `exact` for closed values
 and numbers, `rule` for a substring or format, `schema` for the error path. All ten
-cases carry their input: eight real TED notices and two fabricated files.
+cases carry their input: eight of the notices in the corpus, and two
+fabricated files.
 
 Each case carries `as_of`, the notice's publication date, because `days_left` is
 counted from there. Counted from today, every expected value would rot within a

@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><ContractNotice xmlns="urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1" xmlns:efext="http://data.europa.eu/p27/eforms-ubl-extensions/1" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+   <ext:UBLExtensions>
+      <ext:UBLExtension>
+         <ext:ExtensionContent>
+            <efext:EformsExtension>
+               <efac:NoticeSubType>
+                  <cbc:SubTypeCode listName="notice-subtype">16</cbc:SubTypeCode>
+               </efac:NoticeSubType>
+               <efac:Organizations>
+                  <efac:Organization>
+                     <efac:Company>
+                        <cbc:WebsiteURI>https://dimoslevadeon.gr/</cbc:WebsiteURI>
+                        <cac:PartyIdentification>
+                           <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+                        </cac:PartyIdentification>
+                        <cac:PartyName>
+                           <cbc:Name languageID="ELL">ΔΗΜΟΣ ΛΕΒΑΔΕΩΝ</cbc:Name>
+                        </cac:PartyName>
+                        <cac:PostalAddress>
+                           <cbc:StreetName>Πλ.Λάμπρου Κατσώνη</cbc:StreetName>
+                           <cbc:CityName>ΛΙΒΑΔΕΙΑ</cbc:CityName>
+                           <cbc:PostalZone>32131</cbc:PostalZone>
+                           <cbc:CountrySubentityCode listName="nuts">EL641</cbc:CountrySubentityCode>
+                           <cac:Country>
+                              <cbc:IdentificationCode listName="country">GRC</cbc:IdentificationCode>
+                           </cac:Country>
+                        </cac:PostalAddress>
+                        <cac:PartyLegalEntity>
+                           <cbc:CompanyID>1007.Ε82801.0001</cbc:CompanyID>
+                        </cac:PartyLegalEntity>
+                        <cac:Contact>
+                           <cbc:Telephone>+302261350829</cbc:Telephone>
+                           <cbc:ElectronicMail>gvarelas@livadia.gr</cbc:ElectronicMail>
+                        </cac:Contact>
+                     </efac:Company>
+                  </efac:Organization>
+                  <efac:Organization>
+                     <efac:Company>
+                        <cbc:WebsiteURI>https://www.eadhsy.gr/</cbc:WebsiteURI>
+                        <cac:PartyIdentification>
+                           <cbc:ID schemeName="organization">ORG-0002</cbc:ID>
+                        </cac:PartyIdentification>
+                        <cac:PartyName>
+                           <cbc:Name languageID="ELL">ΕΑΔΗΣΥ</cbc:Name>
+                        </cac:PartyName>
+                        <cac:PostalAddress>
+                           <cbc:StreetName>ΔΩΡΟΥ 7-9</cbc:StreetName>
+                           <cbc:CityName>ΑΘΗΝΑ</cbc:CityName>
+                           <cbc:PostalZone>10432</cbc:PostalZone>
+                           <cbc:CountrySubentityCode listName="nuts">EL303</cbc:CountrySubentityCode>
+                           <cac:Country>
+                              <cbc:IdentificationCode listName="country">GRC</cbc:IdentificationCode>
+                           </cac:Country>
+                        </cac:PostalAddress>
+                        <cac:PartyLegalEntity>
+                           <cbc:CompanyID>1000.E00961.0001</cbc:CompanyID>
+                        </cac:PartyLegalEntity>
+                        <cac:Contact>
+                           <cbc:Telephone>+302132141227</cbc:Telephone>
+                           <cbc:ElectronicMail>grafeioproedrou@aepp-procurement.gr</cbc:ElectronicMail>
+                        </cac:Contact>
+                     </efac:Company>
+                  </efac:Organization>
+                  <efac:Organization>
+                     <efac:Company>
+                        <cbc:WebsiteURI>https://op.europa.eu</cbc:WebsiteURI>
+                        <cac:PartyIdentification>
+                           <cbc:ID schemeName="organization">ORG-0000</cbc:ID>
+                        </cac:PartyIdentification>
+                        <cac:PartyName>
+                           <cbc:Name languageID="ELL">Publications Office of the European Union</cbc:Name>
+                        </cac:PartyName>
+                        <cac:PostalAddress>
+                           <cbc:CityName>Luxembourg</cbc:CityName>
+                           <cbc:PostalZone>2417</cbc:PostalZone>
+                           <cbc:CountrySubentityCode listName="nuts">LU000</cbc:CountrySubentityCode>
+                           <cac:Country>
+                              <cbc:IdentificationCode listName="country">LUX</cbc:IdentificationCode>
+                           </cac:Country>
+                        </cac:PostalAddress>
+                        <cac:PartyLegalEntity>
+                           <cbc:CompanyID>PUBL</cbc:CompanyID>
+                        </cac:PartyLegalEntity>
+                        <cac:Contact>
+                           <cbc:Telephone>+352 29291</cbc:Telephone>
+                           <cbc:ElectronicMail>ted@publications.europa.eu</cbc:ElectronicMail>
+                        </cac:Contact>
+                     </efac:Company>
+                  </efac:Organization>
+               </efac:Organizations>
+            <efac:Publication><efbc:NoticePublicationID schemeName="ojs-notice-id">00641905-2026</efbc:NoticePublicationID><efbc:GazetteID schemeName="ojs-id">180/2026</efbc:GazetteID><efbc:PublicationDate>2026-09-17+02:00</efbc:PublicationDate></efac:Publication></efext:EformsExtension>
+         </ext:ExtensionContent>
+      </ext:UBLExtension>
+   </ext:UBLExtensions>
+   <cbc:UBLVersionID>2.3</cbc:UBLVersionID>
+   <cbc:CustomizationID>eforms-sdk-1.14</cbc:CustomizationID>
+   <cbc:ID schemeName="notice-id">93e64bab-4b70-4745-bb4e-3fd6da671abc</cbc:ID>
+   <cbc:ContractFolderID>56462b66-22db-441b-a95f-3bae46b94ae5</cbc:ContractFolderID>
+   <cbc:IssueDate>2026-09-16Z</cbc:IssueDate>
+   <cbc:IssueTime>08:20:49Z</cbc:IssueTime>
+   <cbc:VersionID>01</cbc:VersionID>
+   <cbc:RegulatoryDomain>32014L0024</cbc:RegulatoryDomain>
+   <cbc:NoticeTypeCode listName="competition">cn-standard</cbc:NoticeTypeCode>
+   <cbc:NoticeLanguageCode listName="language">ELL</cbc:NoticeLanguageCode>
+   <cac:ContractingParty>
+      <cac:ContractingPartyType>
+         <cbc:PartyTypeCode listName="buyer-legal-type">la</cbc:PartyTypeCode>
+      </cac:ContractingPartyType>
+      <cac:ContractingActivity>
+         <cbc:ActivityTypeCode listName="authority-activity">gen-pub</cbc:ActivityTypeCode>
+      </cac:ContractingActivity>
+      <cac:Party>
+         <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+         </cac:PartyIdentification>
+         <cac:ServiceProviderParty>
+            <cbc:ServiceTypeCode listName="organisation-role">ted-esen</cbc:ServiceTypeCode>
+            <cac:Party>
+               <cac:PartyIdentification>
+                  <cbc:ID schemeName="organization">ORG-0000</cbc:ID>
+               </cac:PartyIdentification>
+            </cac:Party>
+         </cac:ServiceProviderParty>
+      </cac:Party>
+   </cac:ContractingParty>
+   <cac:TenderingTerms>
+      <cac:TendererQualificationRequest>
+         <cac:SpecificTendererRequirement>
+            <cbc:TendererRequirementTypeCode listName="exclusion-grounds-source">epo-procurement-document</cbc:TendererRequirementTypeCode>
+         </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+   </cac:TenderingTerms>
+   <cac:TenderingProcess>
+      <cbc:ProcedureCode listName="procurement-procedure-type">open</cbc:ProcedureCode>
+      <cac:ProcessJustification>
+         <cbc:ProcessReasonCode listName="accelerated-procedure">false</cbc:ProcessReasonCode>
+      </cac:ProcessJustification>
+   </cac:TenderingProcess>
+   <cac:ProcurementProject>
+      <cbc:Name languageID="ELL">ΨΗΦΙΑΚΟΣ ΜΕΤΑΣΧΗΜΑΤΙΣΜΟΣ ΔΗΜΟΥ ΛΕΒΑΔΕΩΝ</cbc:Name>
+      <cbc:Description languageID="ELL">Αντικείμενο της σύμβασης είναι η προμήθεια νέων εφαρμογών και τεχνολογικών μέσων που θα βελτιώσουν τη διαχείριση και λειτουργικότητα του αστικού περιβάλλοντος και θα οδηγήσουν και υποστηρίξουν τον ψηφιακό μετασχηματισμό του Δήμου. Πιο συγκεκριμένα, το έργο περιλαμβάνει ένα συνεκτικό πλέγμα δράσεων και παρεμβάσεων για τη σταδιακή, οργανωμένη και ομαλή μετάβαση της πόλης σε μια ψηφιακή πόλη του μέλλοντος. Στόχος του έργου δεν είναι άλλος από τον ψηφιακό μετασχηματισμό της πόλης στην κατεύθυνση της βελτιστοποίησης της απόδοσης και της αποτελεσματικότητας της Δημόσιας Διοίκησης καθώς και της ουσιαστικής αναβάθμισης και ενίσχυσης του επιπέδου των ολοκληρωμένων υπηρεσιών προς τους πολίτες και τις επιχειρήσεις του Δήμου.</cbc:Description>
+      <cbc:ProcurementTypeCode listName="contract-nature">supplies</cbc:ProcurementTypeCode>
+      <cac:RequestedTenderTotal>
+         <cbc:EstimatedOverallContractAmount currencyID="EUR">559200</cbc:EstimatedOverallContractAmount>
+      </cac:RequestedTenderTotal>
+      <cac:MainCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">32441200</cbc:ItemClassificationCode>
+      </cac:MainCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">35125100</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">48000000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">72200000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:RealizedLocation>
+         <cac:Address>
+            <cbc:StreetName>Πλατεία Λάμπρου Κατσώνη</cbc:StreetName>
+            <cbc:CityName>Λιβαδειά</cbc:CityName>
+            <cbc:PostalZone>32131</cbc:PostalZone>
+            <cbc:CountrySubentityCode listName="nuts">EL641</cbc:CountrySubentityCode>
+            <cac:Country>
+               <cbc:IdentificationCode listName="country">GRC</cbc:IdentificationCode>
+            </cac:Country>
+         </cac:Address>
+      </cac:RealizedLocation>
+   </cac:ProcurementProject>
+   <cac:ProcurementProjectLot>
+      <cbc:ID schemeName="Lot">LOT-0001</cbc:ID>
+      <cac:TenderingTerms>
+         <ext:UBLExtensions>
+            <ext:UBLExtension>
+               <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                     <efac:Funding>
+                        <efbc:FinancingIdentifier>2586/16-12-2025 αριθμός Απόφασης Ένταξης Υπουργείου Ψηφιακής Διακυβέρνησης</efbc:FinancingIdentifier>
+                        <cbc:FundingProgramCode listName="eu-programme">ERDF_2021</cbc:FundingProgramCode>
+                     </efac:Funding>
+                     <efac:SelectionCriteria>
+                        <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-suit-reg-prof</cbc:TendererRequirementTypeCode>
+                        <cbc:Description languageID="ELL">Οι οικονομικοί φορείς που συμμετέχουν στη διαδικασία σύναψης της παρούσας σύμβασης απαιτείται να ασκούν εμπορική ή βιομηχανική ή βιοτεχνική δραστηριότητα συναφή με το αντικείμενο της προμήθειας. 
+Οι οικονομικοί φορείς που είναι εγκατεστημένοι σε κράτος μέλος της Ευρωπαϊκής Ένωσης απαιτείται να είναι εγγεγραμμένοι σε ένα από τα επαγγελματικά ή εμπορικά μητρώα που τηρούνται στο κράτος εγκατάστασής τους ή να ικανοποιούν οποιαδήποτε άλλη απαίτηση ορίζεται στο Παράρτημα XI του Προσαρτήματος Α΄ του ν. 4412/2016. 
+Στην περίπτωση οικονομικών φορέων εγκατεστημένων σε κράτος μέλους του Ευρωπαϊκού Οικονομικού Χώρου (Ε.Ο.Χ) ή σε τρίτες χώρες που έχουν προσχωρήσει στη ΣΔΣ, ή σε τρίτες χώρες που δεν εμπίπτουν στην προηγούμενη περίπτωση και έχουν συνάψει διμερείς ή πολυμερείς συμφωνίες με την Ένωση σε θέματα διαδικασιών ανάθεσης δημοσίων συμβάσεων, απαιτείται να είναι εγγεγραμμένοι σε αντίστοιχα επαγγελματικά ή εμπορικά μητρώα. 
+Οι εγκατεστημένοι στην Ελλάδα οικονομικοί φορείς απαιτείται να είναι εγγεγραμμένοι στο Βιοτεχνικό ή Εμπορικό ή Βιομηχανικό Επιμελητήριο.
+</cbc:Description>
+                     </efac:SelectionCriteria>
+                     <efac:SelectionCriteria>
+                        <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-stand-to-gen</cbc:TendererRequirementTypeCode>
+                        <cbc:Description languageID="ELL">Όσον αφορά την οικονομική και χρηματοοικονομική επάρκεια για την παρούσα διαδικασία σύναψης σύμβασης, οι οικονομικοί φορείς που συμμετέχουν στη διαδικασία σύναψης της παρούσας απαιτείται να έχουν μέσο ετήσιο γενικό κύκλο εργασιών για τις τρεις (3) τελευταίες οικονομικές χρήσεις, πριν το έτος διεξαγωγής του διαγωνισμού, ήτοι για τα έτη 2023, 2024, 2025 ή για τις οικονομικές χρήσεις κατά τις οποίες ο οικονομικός φορέας δραστηριοποιείται, αν αυτές είναι λιγότερες από τρεις κατ’ ελάχιστον ίσο με το 100% του προϋπολογισμού της υπό ανάθεσης σύμβασης, χωρίς ΦΠΑ.
+Σε περίπτωση ένωσης οικονομικών φορέων, οι παραπάνω ελάχιστες απαιτήσεις καλύπτονται αθροιστικά από τα μέλη της ένωσης. 
+</cbc:Description>
+                     </efac:SelectionCriteria>
+                     <efac:SelectionCriteria>
+                        <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-abil-ref-supply</cbc:TendererRequirementTypeCode>
+                        <cbc:Description languageID="ELL">Όσον αφορά στην τεχνική και επαγγελματική ικανότητα για την παρούσα διαδικασία σύναψης σύμβασης, οι οικονομικοί φορείς απαιτείται:
+«κατά τη διάρκεια των τριών (3) τελευταίων ετών (2023, 2024, 2025), να έχουν παραδώσει επιτυχώς τουλάχιστον δύο (2) έργα αντίστοιχα ΤΠΕ, προϋπολογισμού αθροιστικά  ίσου ή μεγαλύτερου με το 200% του προϋπολογισμού χωρίς ΦΠΑ της υπό ανάθεση προμήθειας. Ως αντίστοιχο έργο ΤΠΕ θεωρείται ένα έργο το οποίο περιλαμβάνει τουλάχιστον μία από τις παρακάτω δράσεις
+•	Σύστημα Έξυπνης Διάβασης Πεζών που εξασφαλίζει την ασφαλή διέλευση των πεζών στην περιοχή παρέμβασης μέσα από την αυτόματη αναγνώριση παρουσίας πεζών και αυτόματης φωτεινής σήμανσης της διάβασης όπου αυτό είναι εφικτό ή σε συνεργασία με τους φωτεινούς σηματοδότες.
+•	Πλατφόρμα για την παρακολούθηση και διαχείριση στόλου οχημάτων με εγκατάσταση σύγχρονης τηλεματικής μονάδας και οθόνης εντός του οχήματος (σε όποιες περιπτώσεις η τοποθέτηση της οθόνης είναι δυνατή / λειτουργική) και σύνδεση με κεντρικό λογισμικό διαχείρισης.
+•	Σύστημα διαχείρισης κατανάλωσης ενέργειας σε δημόσιες υποδομές και κτίρια
+•	Πληροφοριακό σύστημα διαχείρισης και ψηφιοποίησης της λειτουργίας του γραφείου κοιμητηρίων.
+•	Πληροφοριακό σύστημα διαχείρισης παιδικών σταθμών (π.χ. Βρεφονηπιακοί Σταθμοί, ΚΔΑΠ κτλ.)
+•	Πληροφορικό Συστήματος Διαχείρισης Ευπαθών Κοινωνικών Ομάδων (ή αλλιώς διαχείριση Κοινωνικής υπηρεσίας)
+•	Πληροφοριακό Σύστημα ηλεκτρονικού αποθετηρίου εγγράφων που αποτελεί μία ολοκληρωμένη λύση ψηφιακής αρχειοθέτησης και διαχείρισης εγγράφων και με δυνατότητες εκτεταμένης αναζήτησης με φίλτρα.
+•	Σύστημα διαχείρισης ηλεκτρονικών πληρωμών βεβαιωμένων και μη οφειλών βασισμένη σε ανοιχτά πρότυπα με δυνατότητα πληρωμής οφειλών μέσω χρεωστικών, πιστωτικών καρτών και e-banking
+•	Πληροφοριακό σύστημα  που δίνει τη δυνατότητα να διενεργούνται διαβουλεύσεις μέσω διαδικτύου.
+•	Πλατφόρμα συγκέντρωσης του συνόλου των απαραίτητων πληροφοριών ενός οργανισμού που επιτρέπουν στο ανώτατο διοικητικό και πολιτικό προσωπικό την παρακολούθηση της τρέχουσας κατάστασης, των έργων και των εργασιών που επιτελεί
+•	Ολοκληρωμένη πλατφόρμα διαχείρισης και συλλογής δεδομένων, για όλα τα δεδομένα της σύγχρονης πόλης που συλλέγει δεδομένα και διαχειρίζεται λειτουργίες από επιμέρους «έξυπνες» εφαρμογές» 
+•	Πληροφοριακό σύστημα ηλεκτρονικής τιμολόγησης με αξιοποίηση web services για λήψη τιμολογίων, υπηρεσιών μητρώου αναθετουσών αρχών και οικονομικών υπηρεσιών και αποστολής μηνυμάτων προς τους προμηθευτές.
+Ειδικά για τις δράσεις 12,13,18,30 και 38, απαιτείται οι οικονομικοί φορείς να έχουν παραδώσει επιτυχώς και να είναι εν ενεργεία, τουλάχιστον 3 έργα ΟΠΣ, με αντικείμενο την Οικονομική Διαχείριση ΟΤΑ και την Διαχείριση Δημοτικών εσόδων. Τα έργα αυτά δύναται να χρησιμοποιηθούν για την κάλυψη της απαίτησης της προηγούμενης παραγράφου.
+Σε περίπτωση ένωσης οικονομικών φορέων, οι παραπάνω ελάχιστες απαιτήσεις καλύπτονται αθροιστικά από τα μέλη της ένωσης. 
+</cbc:Description>
+                     </efac:SelectionCriteria>
+                     <efac:SelectionCriteria>
+                        <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-sche-qu-cert-indep</cbc:TendererRequirementTypeCode>
+                        <cbc:Description languageID="ELL">
+Οι οικονομικοί φορείς για την παρούσα διαδικασία σύναψης σύμβασης οφείλουν να συμμορφώνονται με:
+•	σύστημα διαχείρισης ποιότητας κατά ISO 9001:2015
+•	σύστημα διαχείρισης ασφάλειας πληροφοριών κατά ISO 27001:2022
+•	σύστημα διαχείρισης περιβάλλοντος κατά ISO 14001:2015
+Η αναθέτουσα αρχή αναγνωρίζει ισοδύναμα ή μεταγενέστερα πιστοποιητικά που έχουν εκδοθεί από φορείς διαπιστευμένους από ισοδύναμους Οργανισμούς διαπίστευσης, εδρεύοντες και σε άλλα κράτη - μέλη. Επίσης, κάνει δεκτά άλλα αποδεικτικά στοιχεία για ισοδύναμα μέτρα διασφάλισης ποιότητας, εφόσον ο ενδιαφερόμενος οικονομικός φορέας δεν είχε τη δυνατότητα να αποκτήσει τα εν λόγω πιστοποιητικά εντός των σχετικών προθεσμιών για λόγους για τους οποίους δεν ευθύνεται ο ίδιος, υπό την προϋπόθεση ότι ο οικονομικός φορέας αποδεικνύει ότι τα προτεινόμενα μέτρα διασφάλισης ποιότητας πληρούν τα απαιτούμενα πρότυπα διασφάλισης ποιότητας.
+Σε περίπτωση ένωσης οικονομικών φορέων, οι παραπάνω ελάχιστες απαιτήσεις καλύπτονται από όλα τα μέλη της ένωσης ξεχωριστά. 
+</cbc:Description>
+                     </efac:SelectionCriteria>
+                  </efext:EformsExtension>
+               </ext:ExtensionContent>
+            </ext:UBLExtension>
+         </ext:UBLExtensions>
+         <cbc:VariantConstraintCode listName="permission">not-allowed</cbc:VariantConstraintCode>
+         <cbc:FundingProgramCode listName="eu-funded">eu-funds</cbc:FundingProgramCode>
+         <cbc:RecurringProcurementIndicator>false</cbc:RecurringProcurementIndicator>
+         <cbc:MultipleTendersCode listName="permission">not-allowed</cbc:MultipleTendersCode>
+         <cac:RequiredFinancialGuarantee>
+            <cbc:GuaranteeTypeCode listName="tender-guarantee-required">true</cbc:GuaranteeTypeCode>
+            <cbc:Description languageID="ELL">Για την έγκυρη συμμετοχή στη διαδικασία σύναψης της παρούσας σύμβασης, κατατίθεται από τους συμμετέχοντες οικονομικούς φορείς (προσφέροντες), εγγυητική επιστολή συμμετοχής, σύμφωνα με το υπόδειγμα του Παραρτήματος VIII, ποσού έντεκα χιλιάδων εκατόν ογδόντα τεσσάρων ευρώ (11.184 ,00€).</cbc:Description>
+         </cac:RequiredFinancialGuarantee>
+         <cac:CallForTendersDocumentReference>
+            <ext:UBLExtensions>
+               <ext:UBLExtension>
+                  <ext:ExtensionContent>
+                     <efext:EformsExtension>
+                        <efac:OfficialLanguages>
+                           <cac:Language>
+                              <cbc:ID>ELL</cbc:ID>
+                           </cac:Language>
+                        </efac:OfficialLanguages>
+                     </efext:EformsExtension>
+                  </ext:ExtensionContent>
+               </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:ID>23612/16-09-2026</cbc:ID>
+            <cbc:DocumentType>non-restricted-document</cbc:DocumentType>
+            <cac:Attachment>
+               <cac:ExternalReference>
+                  <cbc:URI>www.promitheus.gov.gr</cbc:URI>
+               </cac:ExternalReference>
+            </cac:Attachment>
+         </cac:CallForTendersDocumentReference>
+         <cac:TendererQualificationRequest>
+            <cac:SpecificTendererRequirement>
+               <cbc:TendererRequirementTypeCode listName="selection-criteria-source">epo-notice</cbc:TendererRequirementTypeCode>
+            </cac:SpecificTendererRequirement>
+         </cac:TendererQualificationRequest>
+         <cac:TendererQualificationRequest>
+            <cac:SpecificTendererRequirement>
+               <cbc:TendererRequirementTypeCode listName="reserved-procurement">none</cbc:TendererRequirementTypeCode>
+            </cac:SpecificTendererRequirement>
+         </cac:TendererQualificationRequest>
+         <cac:ContractExecutionRequirement>
+            <cbc:ExecutionRequirementCode listName="reserved-execution">no</cbc:ExecutionRequirementCode>
+         </cac:ContractExecutionRequirement>
+         <cac:ContractExecutionRequirement>
+            <cbc:ExecutionRequirementCode listName="einvoicing">required</cbc:ExecutionRequirementCode>
+         </cac:ContractExecutionRequirement>
+         <cac:ContractExecutionRequirement>
+            <cbc:ExecutionRequirementCode listName="ecatalog-submission">not-allowed</cbc:ExecutionRequirementCode>
+         </cac:ContractExecutionRequirement>
+         <cac:AwardingTerms>
+            <cac:AwardingCriterion>
+               <cac:SubordinateAwardingCriterion>
+                  <ext:UBLExtensions>
+                     <ext:UBLExtension>
+                        <ext:ExtensionContent>
+                           <efext:EformsExtension>
+                              <efac:AwardCriterionParameter>
+                                 <efbc:ParameterCode listName="number-weight">per-mid</efbc:ParameterCode>
+                                 <efbc:ParameterNumeric>5</efbc:ParameterNumeric>
+                              </efac:AwardCriterionParameter>
+                           </efext:EformsExtension>
+                        </ext:ExtensionContent>
+                     </ext:UBLExtension>
+                  </ext:UBLExtensions>
+                  <cbc:AwardingCriterionTypeCode listName="award-criterion-type">quality</cbc:AwardingCriterionTypeCode>
+                  <cbc:Description languageID="ELL">Κριτήριο ανάθεσης της Σύμβασης είναι η πλέον συμφέρουσα από οικονομική άποψη προσφορά βάσει βέλτιστης σχέσης ποιότητας – τιμής, η οποία εκτιμάται βάσει των κάτωθι κριτηρίων:  Κριτήριο Κ1:
+Το συγκεκριμένο έργο έχει ιδιαίτερες απαιτήσεις αφού περιλαμβάνει πολλές και διαφορετικές μεταξύ τους εφαρμογές. Ο έκαστος συμμετέχοντας, οφείλει να κατανοήσει σε βάθος τις ιδιαιτερότητες που έχει το έργο και με σχετική ανάλυση να αναγνωρίσει τόσο τους κρίσιμους παράγοντες επιτυχίας αυτού όσο τα προβλήματα και τους κινδύνους που μπορεί να αντιμετωπίσει κατά την εκτέλεσή του. Όλα τα παραπάνω θα πρέπει να προκύπτουν με σαφήνεια από μία αναλυτική, ενδελεχή και πλήρως τεκμηριωμένη έκθεση που θα καταθέσει και η οποία θα αξιολογηθεί ανάλογα. Η πληρέστερη έκθεση θα λάβει το μέγιστο βαθμό 120 και οι λοιπές θα απομειωθούν αναλογικά έως το 100. 
+Κριτήριο Κ2:
+Στην αξιολόγηση αυτού του κριτηρίου, το ζητούμενο είναι να αποτιμηθεί συνολικά η προτεινόμενη λύση και να αξιολογηθεί τόσο η αρχιτεκτονική της, δηλαδή ο τρόπος με τον οποίο θα δομηθεί από την αρχή μέχρι το τέλος της, όσο και το αν αυτή ανταποκρίνεται με πληρότητα στις απαιτήσεις του έργου. Όλα τα παραπάνω τα οποία θα επιβεβαιώσουν ή όχι ότι ο προσφέροντας έχει αντιληφθεί ορθά το αντικείμενο και τις απαιτήσεις του έργου, θα πρέπει να αναλυθούν σε μία απολύτως κατανοητή, τεκμηριωμένη και ορθά κατανεμημένη χρονικά τεχνική έκθεση, από την οποία να μπορεί με ευχέρεια να αποτιμηθεί η λύση. Συγκεκριμένα, θα πρέπει να αναφέρεται ξεκάθαρα ο τρόπος υλοποίησης της λύσης με τεχνικά και τεχνολογικά κριτήρια, τα γενικά χαρακτηριστικά της αλλά και η επιμέρους ανάλυση όλων των προσφερόμενων εφαρμογών. Τούτο είναι ιδιαίτερα σημαντικό αφού οι εφαρμογές είναι διαφορετικές μεταξύ τους, άρα απαιτούν διαφορετικό τρόπο προσέγγισης και υλοποίησης και αποσκοπούν σε διαφορετικά αποτελέσματα. Η πληρέστερη έκθεση θα λάβει το μέγιστο βαθμό 120 και οι λοιπές θα απομειωθούν αναλογικά έως το 100.
+Κριτήριο Κ3:
+Στο κριτήριο αυτό θα πρέπει ο προσφέροντας να εξειδικεύσει την τεχνική του λύση ανά εφαρμογή, δηλαδή να αναφέρει σε λεπτομερή τεχνική έκθεση το κατά πόσον αυτή είναι λειτουργική και αποδοτική, το ότι καλύπτει πλήρως τις απαιτήσεις και την εμβέλεια της κάθε ζητούμενης εφαρμογής και ότι είναι εφαρμόσιμη. Λόγω της κρισιμότητας του έργου και των επιμέρους εφαρμογών αυτού θα υπάρχει ιδιαίτερα προσεκτική αξιολόγηση της εφαρμοστικότητας η οποία σε μεγάλο βαθμό θα καθορίσει και την επιτυχία του έργου. Η πληρέστερη έκθεση θα λάβει το μέγιστο βαθμό 120 και οι λοιπές θα απομειωθούν αναλογικά έως το 100.
+Κριτήριο Κ4:
+Στο κριτήριο αυτό θα πρέπει ο προσφέροντας να καταθέσει αναλυτικό χρονοδιάγραμμα του έργου. Στο εν λόγω χρονοδιάγραμμα θα πρέπει να περιγράφονται:
+1)	Η αρχή και το τέλος κάθε επιμέρους εφαρμογής
+2)	Η αρχή και το πέρας του έργου
+3)	Η κρίσιμη διαδρομή, δηλαδή οι εφαρμογές εκείνες η καθυστέρηση των οποίων θα προκαλέσει και καθυστέρηση του έργου
+Το χρονοδιάγραμμα θα πρέπει να συνοδεύεται και από σύντομη αιτιολογική έκθεση. Επίσης, ο προσφέρων θα πρέπει να καταθέσει αναλυτικό οργανόγραμμα της ομάδας έργου που θα περιλαμβάνει τα άτομα, την ιδιότητά τους και τα καθήκοντα που αυτά θα αναλάβουν. Η πληρέστερη έκθεση θα λάβει το μέγιστο βαθμό 120 και οι λοιπές θα απομειωθούν αναλογικά έως το 100.
+Κριτήριο Κ5:
+Η ύπαρξη διαφορετικών μεταξύ τους συστημάτων τα οποία έχουν σημαντικές απαιτήσεις λειτουργίας και απαιτούν εμπειρία στη χρήση τους, καθιστά απολύτως απαραίτητη την εκπαίδευση των στελεχών της υπηρεσίας αλλά και την τεχνική υποστήριξη μετά την παράδοση της προμήθειας. Κρίσιμο μέγεθος επίσης αποτελεί και η εγγύηση καλής λειτουργίας που θα προσφερθεί. Τέλος, ως καινοτόμο έργο θα πρέπει να επικοινωνηθεί προκειμένου οι πολίτες να το κατανοήσουν και να συνδράμουν στην εφαρμογή του. Ως εκ τούτου, ένα ολοκληρωμένο πλάνο δημοσιότητας για το έργο θα αξιολογηθεί ανάλογα. Ο συμμετέχοντας που θα προσφέρει το μεγαλύτερο χρόνο εκπαίδευσης, υποστήριξης και εγγύησης καλής λειτουργίας θα λάβει και τη μεγαλύτερη βαθμολογία 120 και οι υπόλοιποι θα μειωθούν αναλογικά.
+</cbc:Description>
+               </cac:SubordinateAwardingCriterion>
+            </cac:AwardingCriterion>
+         </cac:AwardingTerms>
+         <cac:AdditionalInformationParty>
+            <cac:PartyIdentification>
+               <cbc:ID>ORG-0001</cbc:ID>
+            </cac:PartyIdentification>
+         </cac:AdditionalInformationParty>
+         <cac:TenderRecipientParty>
+            <cbc:EndpointID>www.promitheus.gov.gr</cbc:EndpointID>
+            <cac:PartyIdentification>
+               <cbc:ID>ORG-0001</cbc:ID>
+            </cac:PartyIdentification>
+         </cac:TenderRecipientParty>
+         <cac:TenderEvaluationParty>
+            <cac:PartyIdentification>
+               <cbc:ID>ORG-0001</cbc:ID>
+            </cac:PartyIdentification>
+         </cac:TenderEvaluationParty>
+         <cac:TenderValidityPeriod>
+            <cbc:DurationMeasure unitCode="MONTH">12</cbc:DurationMeasure>
+         </cac:TenderValidityPeriod>
+         <cac:AppealTerms>
+            <cac:PresentationPeriod>
+               <cbc:Description languageID="ELL">Σε περίπτωση προσφυγής κατά πράξης της αναθέτουσας αρχής, η προθεσμία για την άσκηση της προδικαστικής προσφυγής είναι:
+(α) δέκα (10) ημέρες από την κοινοποίηση της προσβαλλόμενης πράξης στον ενδιαφερόμενο οικονομικό φορέα αν η πράξη κοινοποιήθηκε με ηλεκτρονικά μέσα ή, 
+(β) δεκαπέντε (15) ημέρες από την κοινοποίηση της προσβαλλόμενης πράξης στον ενδιαφερόμενο οικονομικό φορέα, αν χρησιμοποιήθηκαν άλλα μέσα επικοινωνίας, άλλως 
+(γ) δέκα (10) ημέρες από την πλήρη ή, πραγματική, γνώση της πράξης που βλάπτει τα συμφέροντα του ενδιαφερόμενου οικονομικού φορέα. 
+(δ) Η άσκηση προδικαστικής προσφυγής κατά διακήρυξης διαγωνισμού επιτρέπεται μέχρι και δεκαπέντε (15) ημέρες από τη δημοσίευσή της στο ΚΗΜΔΗΣ. Η ως άνω προθεσμία ισχύει και για κάθε τροποποίηση της διακήρυξης διαγωνισμού.
+Σε περίπτωση παράλειψης που αποδίδεται στην αναθέτουσα αρχή, η προθεσμία για την άσκηση της προδικαστικής προσφυγής είναι δεκαπέντε (15) ημέρες από την επομένη της συντέλεσης της προσβαλλόμενης παράλειψης.
+Οι προθεσμίες ως προς την υποβολή των προδικαστικών προσφυγών και των παρεμβάσεων αρχίζουν την επομένη της ημέρας της προαναφερθείσας κατά περίπτωση κοινοποίησης ή γνώσης και λήγουν όταν περάσει ολόκληρη η τελευταία ημέρα και ώρα 23:59:59 και, αν αυτή είναι εξαιρετέα ή Σάββατο, όταν περάσει ολόκληρη η επόμενη εργάσιμη ημέρα και ώρα 23:59:59.
+</cbc:Description>
+            </cac:PresentationPeriod>
+            <cac:AppealInformationParty>
+               <cac:PartyIdentification>
+                  <cbc:ID>ORG-0002</cbc:ID>
+               </cac:PartyIdentification>
+            </cac:AppealInformationParty>
+            <cac:AppealReceiverParty>
+               <cac:PartyIdentification>
+                  <cbc:ID>ORG-0002</cbc:ID>
+               </cac:PartyIdentification>
+            </cac:AppealReceiverParty>
+         </cac:AppealTerms>
+         <cac:Language>
+            <cbc:ID>ELL</cbc:ID>
+         </cac:Language>
+         <cac:PostAwardProcess>
+            <cbc:ElectronicOrderUsageIndicator>false</cbc:ElectronicOrderUsageIndicator>
+            <cbc:ElectronicPaymentUsageIndicator>true</cbc:ElectronicPaymentUsageIndicator>
+         </cac:PostAwardProcess>
+      </cac:TenderingTerms>
+      <cac:TenderingProcess>
+         <cbc:SubmissionMethodCode listName="esubmission">required</cbc:SubmissionMethodCode>
+         <cbc:GovernmentAgreementConstraintIndicator>true</cbc:GovernmentAgreementConstraintIndicator>
+         <cac:TenderSubmissionDeadlinePeriod>
+            <cbc:EndDate>2026-10-27+02:00</cbc:EndDate>
+            <cbc:EndTime>14:00:00+02:00</cbc:EndTime>
+         </cac:TenderSubmissionDeadlinePeriod>
+         <cac:AdditionalInformationRequestPeriod>
+            <cbc:EndDate>2026-09-29+03:00</cbc:EndDate>
+            <cbc:EndTime>14:00:00+03:00</cbc:EndTime>
+         </cac:AdditionalInformationRequestPeriod>
+         <cac:OpenTenderEvent>
+            <cbc:OccurrenceDate>2026-11-04+02:00</cbc:OccurrenceDate>
+            <cbc:OccurrenceTime>11:00:00+02:00</cbc:OccurrenceTime>
+         </cac:OpenTenderEvent>
+         <cac:AuctionTerms>
+            <cbc:AuctionConstraintIndicator>false</cbc:AuctionConstraintIndicator>
+         </cac:AuctionTerms>
+         <cac:ContractingSystem>
+            <cbc:ContractingSystemTypeCode listName="framework-agreement">none</cbc:ContractingSystemTypeCode>
+         </cac:ContractingSystem>
+         <cac:ContractingSystem>
+            <cbc:ContractingSystemTypeCode listName="dps-usage">none</cbc:ContractingSystemTypeCode>
+         </cac:ContractingSystem>
+      </cac:TenderingProcess>
+      <cac:ProcurementProject>
+         <cbc:Name languageID="ELL">ΨΗΦΙΑΚΟΣ ΜΕΤΑΣΧΗΜΑΤΙΣΜΟΣ ΔΗΜΟΥ ΛΕΒΑΔΕΩΝ</cbc:Name>
+         <cbc:Description languageID="ELL">Αντικείμενο της σύμβασης είναι η προμήθεια νέων εφαρμογών και τεχνολογικών μέσων που θα βελτιώσουν τη διαχείριση και λειτουργικότητα του αστικού περιβάλλοντος και θα οδηγήσουν και υποστηρίξουν τον ψηφιακό μετασχηματισμό του Δήμου. Πιο συγκεκριμένα, το έργο περιλαμβάνει ένα συνεκτικό πλέγμα δράσεων και παρεμβάσεων για τη σταδιακή, οργανωμένη και ομαλή μετάβαση της πόλης σε μια ψηφιακή πόλη του μέλλοντος. Στόχος του έργου δεν είναι άλλος από τον ψηφιακό μετασχηματισμό της πόλης στην κατεύθυνση της βελτιστοποίησης της απόδοσης και της αποτελεσματικότητας της Δημόσιας Διοίκησης καθώς και της ουσιαστικής αναβάθμισης και ενίσχυσης του επιπέδου των ολοκληρωμένων υπηρεσιών προς τους πολίτες και τις επιχειρήσεις του Δήμου.</cbc:Description>
+         <cbc:ProcurementTypeCode listName="contract-nature">supplies</cbc:ProcurementTypeCode>
+         <cac:RequestedTenderTotal>
+            <cbc:EstimatedOverallContractAmount currencyID="EUR">559200</cbc:EstimatedOverallContractAmount>
+         </cac:RequestedTenderTotal>
+         <cac:MainCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">32441200</cbc:ItemClassificationCode>
+         </cac:MainCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">35125100</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">48000000</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">48000000</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:RealizedLocation>
+            <cac:Address>
+               <cbc:CityName>ΛΙΒΑΔΕΙΑ</cbc:CityName>
+               <cbc:PostalZone>32131</cbc:PostalZone>
+               <cbc:CountrySubentityCode listName="nuts">EL641</cbc:CountrySubentityCode>
+               <cac:Country>
+                  <cbc:IdentificationCode listName="country">GRC</cbc:IdentificationCode>
+               </cac:Country>
+            </cac:Address>
+         </cac:RealizedLocation>
+         <cac:PlannedPeriod>
+            <cbc:DurationMeasure unitCode="MONTH">12</cbc:DurationMeasure>
+         </cac:PlannedPeriod>
+      </cac:ProcurementProject>
+   </cac:ProcurementProjectLot>
+</ContractNotice>

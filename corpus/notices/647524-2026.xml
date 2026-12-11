@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><ContractNotice xmlns="urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1" xmlns:efext="http://data.europa.eu/p27/eforms-ubl-extensions/1" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+   <ext:UBLExtensions>
+      <ext:UBLExtension>
+         <ext:ExtensionContent>
+            <efext:EformsExtension>
+               <efac:NoticeSubType>
+                  <cbc:SubTypeCode listName="notice-subtype">17</cbc:SubTypeCode>
+               </efac:NoticeSubType>
+               <efac:Organizations>
+                  <efac:Organization>
+                     <efac:Company>
+                        <cbc:WebsiteURI>www.admie.gr</cbc:WebsiteURI>
+                        <cac:PartyIdentification>
+                           <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+                        </cac:PartyIdentification>
+                        <cac:PartyName>
+                           <cbc:Name languageID="ELL">ΑΝΕΞΑΡΤΗΤΟΣ ΔΙΑΧΕΙΡΙΣΤΗΣ ΜΕΤΑΦΟΡΑΣ ΗΛΕΚΤΡΙΚΗΣ ΕΝΕΡΓΕΙΑΣ Α.Ε. (ΑΔΜΗΕ Α.Ε.)</cbc:Name>
+                        </cac:PartyName>
+                        <cac:PostalAddress>
+                           <cbc:CityName>ΑΘΗΝΑ</cbc:CityName>
+                           <cbc:PostalZone>104 43</cbc:PostalZone>
+                           <cbc:CountrySubentityCode listName="nuts">EL303</cbc:CountrySubentityCode>
+                           <cac:Country>
+                              <cbc:IdentificationCode listName="country">GRC</cbc:IdentificationCode>
+                           </cac:Country>
+                        </cac:PostalAddress>
+                        <cac:PartyLegalEntity>
+                           <cbc:CompanyID>1031.F01175.0001</cbc:CompanyID>
+                        </cac:PartyLegalEntity>
+                        <cac:Contact>
+                           <cbc:Name>Νίκα Παναγιώτα</cbc:Name>
+                           <cbc:Telephone>+30 210 519 2329</cbc:Telephone>
+                           <cbc:ElectronicMail>p.nika@admie.gr</cbc:ElectronicMail>
+                        </cac:Contact>
+                     </efac:Company>
+                  </efac:Organization>
+                  <efac:Organization>
+                     <efac:Company>
+                        <cbc:WebsiteURI>www.aepp-procurement.gr</cbc:WebsiteURI>
+                        <cac:PartyIdentification>
+                           <cbc:ID schemeName="organization">ORG-0002</cbc:ID>
+                        </cac:PartyIdentification>
+                        <cac:PartyName>
+                           <cbc:Name languageID="ELL">ΕΝΙΑΙΑ ΑΡΧΗ ΔΗΜΟΣΙΩΝ ΣΥΜΒΑΣΕΩΝ (ΕΑΔΗΣΥ)</cbc:Name>
+                        </cac:PartyName>
+                        <cac:PostalAddress>
+                           <cbc:StreetName>ΔΩΡΟΥ 7-9</cbc:StreetName>
+                           <cbc:CityName>ΑΘΗΝΑ</cbc:CityName>
+                           <cbc:PostalZone>104 32</cbc:PostalZone>
+                           <cbc:CountrySubentityCode listName="nuts">EL303</cbc:CountrySubentityCode>
+                           <cac:Country>
+                              <cbc:IdentificationCode listName="country">GRC</cbc:IdentificationCode>
+                           </cac:Country>
+                        </cac:PostalAddress>
+                        <cac:PartyLegalEntity>
+                           <cbc:CompanyID>1000.e00961.00001</cbc:CompanyID>
+                        </cac:PartyLegalEntity>
+                        <cac:Contact>
+                           <cbc:Telephone>+30 2132141227</cbc:Telephone>
+                           <cbc:ElectronicMail>grafeioproedrou@aepp-procurement.gr</cbc:ElectronicMail>
+                        </cac:Contact>
+                     </efac:Company>
+                  </efac:Organization>
+                  <efac:Organization>
+                     <efac:Company>
+                        <cbc:WebsiteURI>https://op.europa.eu</cbc:WebsiteURI>
+                        <cac:PartyIdentification>
+                           <cbc:ID schemeName="organization">ORG-0000</cbc:ID>
+                        </cac:PartyIdentification>
+                        <cac:PartyName>
+                           <cbc:Name languageID="ELL">Publications Office of the European Union</cbc:Name>
+                        </cac:PartyName>
+                        <cac:PostalAddress>
+                           <cbc:CityName>Luxembourg</cbc:CityName>
+                           <cbc:PostalZone>2417</cbc:PostalZone>
+                           <cbc:CountrySubentityCode listName="nuts">LU000</cbc:CountrySubentityCode>
+                           <cac:Country>
+                              <cbc:IdentificationCode listName="country">LUX</cbc:IdentificationCode>
+                           </cac:Country>
+                        </cac:PostalAddress>
+                        <cac:PartyLegalEntity>
+                           <cbc:CompanyID>PUBL</cbc:CompanyID>
+                        </cac:PartyLegalEntity>
+                        <cac:Contact>
+                           <cbc:Telephone>+352 29291</cbc:Telephone>
+                           <cbc:ElectronicMail>ted@publications.europa.eu</cbc:ElectronicMail>
+                        </cac:Contact>
+                     </efac:Company>
+                  </efac:Organization>
+               </efac:Organizations>
+            <efac:Publication><efbc:NoticePublicationID schemeName="ojs-notice-id">00647524-2026</efbc:NoticePublicationID><efbc:GazetteID schemeName="ojs-id">182/2026</efbc:GazetteID><efbc:PublicationDate>2026-09-21+02:00</efbc:PublicationDate></efac:Publication></efext:EformsExtension>
+         </ext:ExtensionContent>
+      </ext:UBLExtension>
+   </ext:UBLExtensions>
+   <cbc:UBLVersionID>2.3</cbc:UBLVersionID>
+   <cbc:CustomizationID>eforms-sdk-1.14</cbc:CustomizationID>
+   <cbc:ID schemeName="notice-id">cd5a9cba-a34f-4188-b968-c6cae3b43856</cbc:ID>
+   <cbc:ContractFolderID>7518f990-775c-403b-908a-4638c5c5d5e9</cbc:ContractFolderID>
+   <cbc:IssueDate>2026-09-18Z</cbc:IssueDate>
+   <cbc:IssueTime>06:57:55Z</cbc:IssueTime>
+   <cbc:VersionID>01</cbc:VersionID>
+   <cbc:RegulatoryDomain>32014L0025</cbc:RegulatoryDomain>
+   <cbc:NoticeTypeCode listName="competition">cn-standard</cbc:NoticeTypeCode>
+   <cbc:NoticeLanguageCode listName="language">ELL</cbc:NoticeLanguageCode>
+   <cac:ContractingParty>
+      <cbc:BuyerProfileURI>https://www.admie.gr</cbc:BuyerProfileURI>
+      <cac:ContractingPartyType>
+         <cbc:PartyTypeCode listName="buyer-legal-type">pub-undert-cga</cbc:PartyTypeCode>
+      </cac:ContractingPartyType>
+      <cac:ContractingActivity>
+         <cbc:ActivityTypeCode listName="entity-activity">electricity</cbc:ActivityTypeCode>
+      </cac:ContractingActivity>
+      <cac:Party>
+         <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+         </cac:PartyIdentification>
+         <cac:ServiceProviderParty>
+            <cbc:ServiceTypeCode listName="organisation-role">ted-esen</cbc:ServiceTypeCode>
+            <cac:Party>
+               <cac:PartyIdentification>
+                  <cbc:ID schemeName="organization">ORG-0000</cbc:ID>
+               </cac:PartyIdentification>
+            </cac:Party>
+         </cac:ServiceProviderParty>
+      </cac:Party>
+   </cac:ContractingParty>
+   <cac:TenderingTerms>
+      <cac:TendererQualificationRequest>
+         <cac:SpecificTendererRequirement>
+            <cbc:TendererRequirementTypeCode listName="exclusion-grounds-source">epo-acc-espd-request</cbc:TendererRequirementTypeCode>
+         </cac:SpecificTendererRequirement>
+         <cac:SpecificTendererRequirement>
+            <cbc:TendererRequirementTypeCode listName="exclusion-grounds-source">epo-notice</cbc:TendererRequirementTypeCode>
+         </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+         <cac:SpecificTendererRequirement>
+            <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-natl</cbc:TendererRequirementTypeCode>
+         </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+   </cac:TenderingTerms>
+   <cac:TenderingProcess>
+      <cbc:ProcedureCode listName="procurement-procedure-type">open</cbc:ProcedureCode>
+      <cac:ProcessJustification>
+         <cbc:ProcessReasonCode listName="accelerated-procedure">false</cbc:ProcessReasonCode>
+      </cac:ProcessJustification>
+   </cac:TenderingProcess>
+   <cac:ProcurementProject>
+      <cbc:Name languageID="ELL">ΔΕΑ-526082_ΠΑΡΟΧΗ ΥΠΗΡΕΣΙΩΝ ΣΥΝΤΗΡΗΣΗΣ, ΕΠΕΚΤΑΣΗΣ ΚΑΙ ΦΙΛΟΞΕΝΙΑΣ ΤΟΥ ΠΛΗΡΟΦΟΡΙΑΚΟΥ ΣΥΣΤΗΜΑΤΟΣ ΑΔΜΗΕ-CIS</cbc:Name>
+      <cbc:Description languageID="ELL">1.	Αντικείμενο της παρούσας αποτελεί η παροχή υπηρεσιών συντήρησης, επέκτασης και φιλοξενίας του Πληροφοριακού Συστήματος ΑΔΜΗΕ-CIS, το οποίο παρέχεται από δύο συντονισμένα μεταξύ τους υποσυστήματα, το υποσύστημα IaaS (φιλοξενούμενο σε υποδομή του Αναδόχου Ανάπτυξης του ΑΔΜΗΕ-CIS) και το υποσύστημα SaaS (παρεχόμενο από την SAP σε ευρωπαϊκό κόμβο του SAP Cloud).
+2.	Στο αντικείμενο περιλαμβάνονται οι κάτωθι υπηρεσίες/προμήθειες:
+•	Υπηρεσίες:
+-	Ανάληψη εργασιών επέκτασης / τροποποίησης της υπάρχουσας λειτουργίας του ΑΔΜΗΕ-CIS (εξαιρείται ο τομέας Διαχείρισης Ανθρώπινου Δυναμικού, Μισθοδοσίας και Χρονοαπασχόλησης στον οποίο διατηρείται η ανάγκη μόνο πρόσβασης στα σχετικά δεδομένα του για λόγους δημιουργίας Αναφορών), 
+-	Συντήρηση/υποστήριξη του ΑΔΜΗΕ-CIS για τρία (3) χρόνια.
+•	Άδειες Λογισμικού:
+  Προμήθεια των απαραίτητων SAP αδειών χρήσης και Συντήρησης τύπου Perpetual (αν πρόκειται για νέες, επιπλέον άδειες) &amp; Annual Subscription για τα περιβάλλοντα IaaS &amp; SaaS.
+•	Φιλοξενία:
+Συνέχιση της λειτουργίας του ΑΔΜΗΕ-CIS για τρία (3) χρόνια σε υποδομή IaaS επιλογής του νέου Αναδόχου, με την μορφή αντίστοιχου χρονικού μισθώματος. Η υποδομή IaaS θα πρέπει να έχει τουλάχιστον αντίστοιχη δομή και ίδια ή καλύτερη απόδοση με την υπάρχουσα υποδομή του ΑΔΜΗΕ-CIS.</cbc:Description>
+      <cbc:ProcurementTypeCode listName="contract-nature">services</cbc:ProcurementTypeCode>
+      <cac:RequestedTenderTotal>
+         <cbc:EstimatedOverallContractAmount currencyID="EUR">8480000</cbc:EstimatedOverallContractAmount>
+      </cac:RequestedTenderTotal>
+      <cac:MainCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">72253200</cbc:ItemClassificationCode>
+      </cac:MainCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">72267100</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">72212000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">72212300</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">72212482</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">72224000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">48000000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">72500000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:RealizedLocation>
+         <cbc:Description languageID="ELL">Ανοιχτή διαδικασία με κριτήριο ανάθεσης την πλέον συμφέρουσα από οικονομική άποψη προσφορά, βάσει της βέλτιστης σχέσης ποιότητας-τιμής.</cbc:Description>
+         <cac:Address>
+            <cbc:CountrySubentityCode listName="nuts">EL303</cbc:CountrySubentityCode>
+            <cac:Country>
+               <cbc:IdentificationCode listName="country">GRC</cbc:IdentificationCode>
+            </cac:Country>
+         </cac:Address>
+      </cac:RealizedLocation>
+   </cac:ProcurementProject>
+   <cac:ProcurementProjectLot>
+      <cbc:ID schemeName="Lot">LOT-0001</cbc:ID>
+      <cac:TenderingTerms>
+         <ext:UBLExtensions>
+            <ext:UBLExtension>
+               <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                     <efac:SelectionCriteria>
+                        <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-suit-reg-prof</cbc:TendererRequirementTypeCode>
+                        <cbc:Description languageID="ELL">Οι οικονομικοί φορείς που είναι εγκατεστημένοι σε κράτος μέλος της Ευρωπαϊκής Ένωσης προσκομίζουν πιστοποιητικό/βεβαίωση του αντίστοιχου επαγγελματικού ή εμπορικού μητρώου του Παραρτήματος XI του Προσαρτήματος Α΄ του ν. 4412/2016, με το οποίο πιστοποιείται αφενός η εγγραφή τους σε αυτό και αφετέρου το ειδικό επάγγελμά τους. Στην περίπτωση που χώρα δεν τηρεί τέτοιο μητρώο, το έγγραφο ή το πιστοποιητικό μπορεί να αντικαθίσταται από ένορκη βεβαίωση ή, στα κράτη - μέλη ή στις χώρες όπου δεν προβλέπεται ένορκη βεβαίωση, από υπεύθυνη δήλωση του ενδιαφερομένου ενώπιον αρμόδιας δικαστικής ή διοικητικής αρχής, συμβολαιογράφου ή αρμόδιου επαγγελματικού ή εμπορικού οργανισμού της χώρας καταγωγής ή της χώρας όπου είναι εγκατεστημένος ο οικονομικός φορέας ότι δεν τηρείται τέτοιο μητρώο και ότι ασκεί τη δραστηριότητα που απαιτείται για την εκτέλεση του αντικειμένου της υπό ανάθεση σύμβασης. 
+Οι εγκατεστημένοι στην Ελλάδα οικονομικοί φορείς προσκομίζουν βεβαίωση εγγραφής στο οικείο μητρώο ή πιστοποιητικό που εκδίδεται από την οικεία υπηρεσία του Γ.Ε.Μ.Η. </cbc:Description>
+                     </efac:SelectionCriteria>
+                     <efac:SelectionCriteria>
+                        <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-abil-ref-work</cbc:TendererRequirementTypeCode>
+                        <cbc:Description languageID="ELL">Απαιτείται κατά τα τελευταία πέντε (5) έτη πριν μέχρι την καταληκτική ημερομηνία υποβολής προσφορών να έχουν ολοκληρώσει επιτυχώς:
+1.	Ένα (1) τουλάχιστον έργο ολοκληρωμένης υλοποίησης περιβάλλοντος ERP - EAM - WFM με περισσότερο από δύο χρόνια απρόσκοπτης λειτουργίας και με μία τουλάχιστον συνολική αναβάθμιση του περιβάλλοντος SAP.
+2.	Ένα (1) τουλάχιστον έργο παροχής ασφαλών υπηρεσιών IaaS σε Datacenter στην Ελληνική Επικράτεια με εγκατάσταση σε αυτές τεχνολογιών SAP με πελάτες, χρήστες τους, εταιρείες με ετήσιο τζίρο μεγαλύτερο ή ίσο €16.000.000,00.
+3.	Ένα (1) τουλάχιστον έργο ολοκληρωμένης υλοποίησης περιβάλλοντος SAP, σε δύο (2) ή περισσότερα υποσυστήματα / διακριτές λειτουργικές ή τεχνικές περιοχές, με αξιοποίηση SAP modules/components συναφών με το αντικείμενο της σύμβασης, όπως ενδεικτικά τα αναφερόμενα κατωτέρω:
+-	IaaS/On Premise
+-	SAP S/4HANA Enterprise Management
+-	SAP S/4HANA, Developer access
+-	SAP S/4HANA Digital Access
+-	SAP S/4HANA Finance for treasury and risk management
+-	SAP S/4HANA Finance for cash management
+-	SAP S/4HANA for Group Reporting
+-	SAP Document Compliance, on- premise edition
+-	SAP ERP Travel management component
+-	SAP S/4HANA for Enterprise Contract Management
+-	SAP Geo Framework for SAP S/4HANA Asset Management
+-	SAP Linear Asset Management for SAP S/4HANA
+-	SAP S/4HANA Asset Management for resource scheduling
+-	SAP Work Clearance Management for SAP S/4HANA
+-	SAP S/4HANA Enterprise Portfolio and Project Management
+-	SAP Enterprise Project Connection for SAP S/4HANA
+-	SAP S/4HANA Asset Management for EHS health and safety management
+-	SAP Single Sign-On
+-	SAP BW/4HANA
+-	SAP Enterprise Threat Detection
+-	SAP Time Tracking Component
+-	SaaS / SAP Cloud
+-	SAP Analytics Cloud for bi, predictive edition, public option (user)
+-	SAP Analytics Cloud for planning, predictive , public option
+-	SAP Analytics Cloud, test tenant, predictive edition, public option
+-	SAP Asset Manager for SAP S/4HANA
+-	SAP Business Application Studio
+-	SAP Cloud Platform, Cloud Foundry runtime
+-	SAP SuccessFactors Employee Central, core HR
+-	SAP SuccessFactors Learning
+-	SAP SuccessFactors Performance &amp; Goals
+-	SAP SuccessFactors On-boarding
+-	SAP SuccessFactors Recruiting
+-	SAP Cloud Platform Integration Suite, standard edition
+4.	Ένα (1) τουλάχιστον έργο διαχείρισης Μοντέλου Βασικών Δεδομένων Γραμμικών Τεχνικών Παγίων (Εναέριες/Υπόγειες  Γραμμές Μεταφοράς (Γ/Μ),Φορείς Στήριξης, Ανοίγματα, Καλώ-δια, Οπτικά καλώδια κλπ.) σε δίκτυο Υψηλής ή Μέσης Τάσης σε περιβάλλον SAP.
+5.	Ένα (1) τουλάχιστον έργο διαχείρισης Μοντέλου Βασικών Δεδομένων μη Γραμμικών Τεχνικών Παγίων (Υποσταθμοί (Υ/Σ), Εξοπλισμοί Προστασίας κλπ.) σε δίκτυο Υψηλής ή Μέσης Τάσης σε περιβάλλον SAP
+Σε περίπτωση ένωσης/κοινοπραξίας οικονομικών φορέων, το κριτήριο τεχνικής και επαγγελματικής ικανότητας Β.2.1 δύναται να καλύπτεται αθροιστικά από τα μέλη της, με την προϋπόθεση ο υποψήφιος οικονομικός φορέας να έχει συμμετάσχει σε ποσοστό 40% ή μεγαλύτερο. </cbc:Description>
+                     </efac:SelectionCriteria>
+                     <efac:SelectionCriteria>
+                        <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-abil-staff-qual</cbc:TendererRequirementTypeCode>
+                        <cbc:Description languageID="ELL">Να διαθέτουν ομάδα έργου, με στελέχη επαρκή σε πλήθος και δεξιότητες για την ανάληψη του έργου, η οποία να αποτελείται τουλάχιστον από τις κάτωθι κατηγορίες:
+Κατηγορία Α’: Στελέχη Διοίκησης Έργου:
+•	Έναν (1) Υπεύθυνο Ομάδας Έργου
+•	Έναν (1) Αναπληρωτή Υπεύθυνο Ομάδας Έργου
+Ο Υπεύθυνος Ομάδας Έργου και ο Αναπληρωτής του θα πρέπει να έχουν αθροιστικά απασχόληση 100% της χρονικής διάρκειας του Έργου. Ο Υπεύθυνος Έργου δεν μπορεί να έχει απασχόληση μικρότερη του 60% της χρονικής διάρκειας του Έργου.
+Κατηγορία Β: Εξειδικευμένοι Εμπειρογνώμονες (Senior Experts):
+•	Έναν (1) Senior Quality Assurance Expert
+•	Δύο (2) Senior Business Analyst Experts
+Αθροιστικά, οι δύο Senior Experts θα πρέπει να διαθέτουν εμπειρία στην ανάλυση / συγγραφή επιχειρηματικών απαιτήσεων σε τουλάχιστον δύο (2) έργα.
+•	Έναν (1) Senior IT Security Expert
+•	Έναν (1) Senior System Architect Expert
+•	Έναν (1) Senior System Engineer
+•	Έναν (1) Senior Software Engineer
+•	Έναν (1) Senior Database Expert
+•	Δύο (2) Senior ERP Finance Experts
+Αθροιστικά, οι δύο Senior Experts θα πρέπει να διαθέτουν εμπειρία σε τουλάχιστον σε τουλάχιστον δύο (2) έργα όσον αφορά το finance module.
+•	Δύο (2) Senior ERP Supply Chain/ Procurement/ Sales Experts
+Αθροιστικά, οι δύο Senior Experts θα πρέπει να διαθέτουν εμπειρία σε τουλάχιστον δύο (2) έργα όσον αφορά το supply chain ή procurement ή sales module.
+•	Δύο (2) Senior Asset Management Experts
+•	Έναν (1) Senior HR Expert
+Κατηγορία Γ: Εμπειρογνώμονες (Junior Experts)
+•	Έναν (1) Junior Quality Assurance Expert
+•	Δύο (2) Junior Business Analyst Experts
+•	Δύο (2) Junior Software Engineers
+•	Δύο (2) Junior Database Experts
+•	Δύο (2) Junior ERP Finance Experts
+•	Δύο (2) Junior ERP Supply Chain/ Procurement/ Sales Experts
+•	Δύο (2) Junior Asset Management Experts
+Εκ των ανωτέρω μελών της ομάδας έργου του αναδόχου (όλων των κατηγοριών), θα πρέπει να υ-πάρχουν µέλη με πιστοποιημένη γνώση (Certifications) από τον κατασκευαστή του προσφερόμενου λογισμικού, στις κάτωθι λειτουργικές περιοχές (τουλάχιστον 1 μέλος ανά περιοχή, όχι κατ’ ανάγκη διαφορετικό): 
+•	Οικονομική και Λογιστική Διαχείριση 
+•	Διαχείριση Έργων
+•	Διαχείριση Προμηθειών
+•	Διαχείριση εφοδιαστικής αλυσίδας 
+•	Διαχείριση Αποθηκών (Είδη / Αποθέματα / Κινήσεις αποθήκης)
+•	Διαχείριση Παγίων &amp; Τεχνικών Εργασιών (Asset &amp; Workforce Management)
+•	Διαχείριση Ανθρωπίνου Δυναμικού
+•	Virtualization environments (VMware, OVM)
+•	Cloud architecture, applications, security
+•	Servers, Storage
+•	Backup / Restore
+Σε περίπτωση ένωσης/κοινοπραξίας οικονομικών φορέων, οι απαιτήσεις του κριτηρίου Β.2.3 δύναται να καλύπτονται αθροιστικά από τα μέλη της. Επιπλέον έκαστο μέλος της προτεινόμενης ομάδας έργου δεν μπορεί να καλύψει πάνω από έναν (1) από τους παραπάνω ζητούμενους ρόλους.</cbc:Description>
+                     </efac:SelectionCriteria>
+                     <efac:SelectionCriteria>
+                        <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-stand-other</cbc:TendererRequirementTypeCode>
+                        <cbc:Description languageID="ELL">Οι Οικονομικοί Φορείς απαιτείται να διαθέτουν: 
+Γ1. Μέσο ετήσιο κύκλο εργασιών των τριών (3) τελευταίων διαχειριστικών ετών (2023, 2024 και 2025) ή για όσο διάστημα δραστηριοποιούνται (σε περίπτωση που δραστηριοποιούνται λιγότερο από τρία έτη), τουλάχιστον ίσο με το200% του ετήσιου προϋπολογισμού, μη συμπεριλαμβανομένου του ΦΠΑ ήτοι €5.653.333,00. Οι κύκλοι εργασιών δεν πρέπει να εμφανίζουν ζημίες σε καμία χρήση.
+Γ2. Πιστοληπτική ικανότητα ύψους τουλάχιστον ίσου με το ήμισυ του προϋπολογισμού (€4.240.000,00) του υπό ανάθεση έργου, χωρίς ΦΠΑ.
+Σε περίπτωση ένωσης/κοινοπραξίας οικονομικών φορέων, τα υπό-κριτήρια Γ1. &amp; Γ2. Θα πρέπει να καλύπτονται αυτοτελώς από ένα τουλάχιστον μέλος της ένωσης.</cbc:Description>
+                     </efac:SelectionCriteria>
+                     <efac:SelectionCriteria>
+                        <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-sche-qu-cert-indep</cbc:TendererRequirementTypeCode>
+                        <cbc:Description languageID="ELL">Οι οικονομικοί φορείς που συμμετέχουν στη διαδικασία σύναψης της παρούσας σύμβασης απαιτείται να συμμορφώνονται με τα ακόλουθα πρότυπα, τα οποία πρέπει να είναι εν ισχύ και από διαπιστευμένο Οργανισμό:
+-	Πιστοποιητικό ISO 9001:2015 Συστήματος Διαχείρισης Ποιότητας, ή ισοδύναμο/νεότερο.
+-	Πιστοποιητικό ISO 27001:2013 Συστήματος Διαχείρισης Ασφάλειας Πληροφοριών ή ισοδύναμο/νεότερο.
+-	Πιστοποιητικό ISO 20000 Information technology / Service management
+Σε περίπτωση ένωσης/κοινοπραξίας Οικονομικών Φορέων, τα μέλη της δύνανται να πληρούν αθροιστικά την απαίτηση του παρόντος κριτηρίου.</cbc:Description>
+                     </efac:SelectionCriteria>
+                     <efac:SelectionCriteria>
+                        <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-suit-auth-mbrshp</cbc:TendererRequirementTypeCode>
+                        <cbc:Description languageID="ELL">Οι οικονομικοί φορείς που συμμετέχουν στη διαδικασία σύναψης της παρούσας απαιτείται να διαθέτουν τις κάτωθι πιστοποιήσεις:
+1) Ανώτατη πιστοποίηση συνεργάτη του κατασκευαστή λογισμικού για την προτεινόμενη λύση τειχών προστασίας.
+2)  Εξειδικευμένες τεχνικές πιστοποιήσεις (specializations) από τον ίδιο τον κατασκευαστή, στον τομέα του OT Security και του Secure Networking Firewall, που να τεκμηριώνουν την ικανότητά του για την εγκατάσταση, παραμετροποίηση, διαχείριση και υποστήριξη της προτεινόμενης λύσης τειχών προστασίας.
+Σε περίπτωση ένωσης/κοινοπραξίας οικονομικών φορέων, το Β.2.2 δύναται να καλύπτεται από τα μέλη της αθροιστικά. </cbc:Description>
+                     </efac:SelectionCriteria>
+                  </efext:EformsExtension>
+               </ext:ExtensionContent>
+            </ext:UBLExtension>
+         </ext:UBLExtensions>
+         <cbc:RequiredCurriculaCode listName="requirement-stage">t-requ</cbc:RequiredCurriculaCode>
+         <cac:RequiredFinancialGuarantee>
+            <cbc:GuaranteeTypeCode listName="tender-guarantee-required">true</cbc:GuaranteeTypeCode>
+            <cbc:Description languageID="ELL">2% επί της εκτιμώμενης αξίας, μη συνυπολογιζόμενων τυχόν δικαιωμάτων προαίρεσης και παράτασης της Σύμβασης.</cbc:Description>
+         </cac:RequiredFinancialGuarantee>
+         <cac:CallForTendersDocumentReference>
+            <cbc:ID>ΔΕΑ-526082</cbc:ID>
+            <cbc:DocumentType>non-restricted-document</cbc:DocumentType>
+            <cac:Attachment>
+               <cac:ExternalReference>
+                  <cbc:URI>https://www.marketsite.gr</cbc:URI>
+               </cac:ExternalReference>
+            </cac:Attachment>
+         </cac:CallForTendersDocumentReference>
+         <cac:PaymentTerms>
+            <cbc:Note languageID="ELL">Όπως περιγράφεται στην διακήρυξη</cbc:Note>
+         </cac:PaymentTerms>
+         <cac:TendererQualificationRequest>
+            <cac:SpecificTendererRequirement>
+               <cbc:TendererRequirementTypeCode listName="selection-criteria-source">epo-notice</cbc:TendererRequirementTypeCode>
+            </cac:SpecificTendererRequirement>
+         </cac:TendererQualificationRequest>
+         <cac:TendererQualificationRequest>
+            <cbc:CompanyLegalFormCode listName="required">true</cbc:CompanyLegalFormCode>
+            <cbc:CompanyLegalForm languageID="ELL">Σε περίπτωση ανάδειξης ένωσης ή κοινοπραξίας ως Αναδόχου, και εφόσον η λήψη ορισμένης νομικής μορφής είναι αναγκαία για την ορθή εκτέλεση της σύμβασης αυτής, τα μέλη της υποχρεούνται να προβούν σε κάθε νόμιμη ενέργεια προκειμένου η ένωση ή κοινοπραξία τους να αποκτήσει την ειδικώς απαιτούμενη νομική μορφή.</cbc:CompanyLegalForm>
+         </cac:TendererQualificationRequest>
+         <cac:TendererQualificationRequest>
+            <cac:SpecificTendererRequirement>
+               <cbc:TendererRequirementTypeCode listName="reserved-procurement">none</cbc:TendererRequirementTypeCode>
+            </cac:SpecificTendererRequirement>
+         </cac:TendererQualificationRequest>
+         <cac:ContractExecutionRequirement>
+            <cbc:ExecutionRequirementCode listName="reserved-execution">no</cbc:ExecutionRequirementCode>
+         </cac:ContractExecutionRequirement>
+         <cac:ContractExecutionRequirement>
+            <cbc:ExecutionRequirementCode listName="conditions">performance</cbc:ExecutionRequirementCode>
+            <cbc:Description languageID="ELL">Όπως περιγράφεται στην διακήρυξη</cbc:Description>
+         </cac:ContractExecutionRequirement>
+         <cac:ContractExecutionRequirement>
+            <cbc:ExecutionRequirementCode listName="ecatalog-submission">not-allowed</cbc:ExecutionRequirementCode>
+         </cac:ContractExecutionRequirement>
+         <cac:AdditionalInformationParty>
+            <cac:PartyIdentification>
+               <cbc:ID>ORG-0001</cbc:ID>
+            </cac:PartyIdentification>
+         </cac:AdditionalInformationParty>
+         <cac:TenderRecipientParty>
+            <cbc:EndpointID>https://www.marketsite.gr</cbc:EndpointID>
+         </cac:TenderRecipientParty>
+         <cac:TenderValidityPeriod>
+            <cbc:DurationMeasure unitCode="DAY">180</cbc:DurationMeasure>
+         </cac:TenderValidityPeriod>
+         <cac:AppealTerms>
+            <cac:PresentationPeriod>
+               <cbc:Description languageID="ELL">Σε περίπτωση προσφυγής κατά πράξης του ΑΔΜΗΕ, η προθεσμία για την άσκηση της προδικαστικής προσφυγής είναι: 
+(α) δέκα (10) ημέρες από την κοινοποίηση της προσβαλλόμενης πράξης στον ενδιαφερόμενο Οικονομικό Φορέα αν η πράξη κοινοποιήθηκε με ηλεκτρονικά μέσα ή τηλεομοιοτυπία ή 
+(β) δεκαπέντε (15) ημέρες από την κοινοποίηση της προσβαλλόμενης πράξης σε αυτόν αν χρησιμοποιήθηκαν άλλα μέσα επικοινωνίας, άλλως 
+(γ) δέκα (10) ημέρες από την πλήρη, πραγματική ή τεκμαιρόμενη γνώση της πράξης που βλάπτει τα συμφέροντα του ενδιαφερόμενου Οικονομικού Φορέα. 
+(δ) σε περίπτωση παράλειψης, η προθεσμία για την άσκηση της προδικαστικής προσφυγής είναι δεκαπέντε (15) ημέρες από την επομένη της συντέλεσης της προσβαλλόμενης παράλειψης.</cbc:Description>
+            </cac:PresentationPeriod>
+            <cac:AppealInformationParty>
+               <cac:PartyIdentification>
+                  <cbc:ID>ORG-0002</cbc:ID>
+               </cac:PartyIdentification>
+            </cac:AppealInformationParty>
+            <cac:AppealReceiverParty>
+               <cac:PartyIdentification>
+                  <cbc:ID>ORG-0002</cbc:ID>
+               </cac:PartyIdentification>
+            </cac:AppealReceiverParty>
+         </cac:AppealTerms>
+         <cac:Language>
+            <cbc:ID>ELL</cbc:ID>
+         </cac:Language>
+      </cac:TenderingTerms>
+      <cac:TenderingProcess>
+         <cbc:SubmissionMethodCode listName="esubmission">required</cbc:SubmissionMethodCode>
+         <cbc:GovernmentAgreementConstraintIndicator>true</cbc:GovernmentAgreementConstraintIndicator>
+         <cac:TenderSubmissionDeadlinePeriod>
+            <cbc:EndDate>2026-10-21+03:00</cbc:EndDate>
+            <cbc:EndTime>14:00:00+03:00</cbc:EndTime>
+         </cac:TenderSubmissionDeadlinePeriod>
+         <cac:OpenTenderEvent>
+            <cbc:OccurrenceDate>2026-10-21+03:00</cbc:OccurrenceDate>
+            <cbc:OccurrenceTime>15:00:00+03:00</cbc:OccurrenceTime>
+         </cac:OpenTenderEvent>
+         <cac:AuctionTerms>
+            <cbc:AuctionConstraintIndicator>false</cbc:AuctionConstraintIndicator>
+         </cac:AuctionTerms>
+         <cac:ContractingSystem>
+            <cbc:ContractingSystemTypeCode listName="framework-agreement">none</cbc:ContractingSystemTypeCode>
+         </cac:ContractingSystem>
+         <cac:ContractingSystem>
+            <cbc:ContractingSystemTypeCode listName="dps-usage">none</cbc:ContractingSystemTypeCode>
+         </cac:ContractingSystem>
+      </cac:TenderingProcess>
+      <cac:ProcurementProject>
+         <cbc:Name languageID="ELL">ΔΕΑ-526082_ΠΑΡΟΧΗ ΥΠΗΡΕΣΙΩΝ ΣΥΝΤΗΡΗΣΗΣ, ΕΠΕΚΤΑΣΗΣ ΚΑΙ ΦΙΛΟΞΕΝΙΑΣ ΤΟΥ ΠΛΗΡΟΦΟΡΙΑΚΟΥ ΣΥΣΤΗΜΑΤΟΣ ΑΔΜΗΕ-CIS</cbc:Name>
+         <cbc:Description languageID="ELL">1.	Αντικείμενο της παρούσας αποτελεί η παροχή υπηρεσιών συντήρησης, επέκτασης και φιλοξενίας του Πληροφοριακού Συστήματος ΑΔΜΗΕ-CIS, το οποίο παρέχεται από δύο συντονισμένα μεταξύ τους υποσυστήματα, το υποσύστημα IaaS (φιλοξενούμενο σε υποδομή του Αναδόχου Ανάπτυξης του ΑΔΜΗΕ-CIS) και το υποσύστημα SaaS (παρεχόμενο από την SAP σε ευρωπαϊκό κόμβο του SAP Cloud).
+2.	Στο αντικείμενο περιλαμβάνονται οι κάτωθι υπηρεσίες/προμήθειες:
+•	Υπηρεσίες:
+-	Ανάληψη εργασιών επέκτασης / τροποποίησης της υπάρχουσας λειτουργίας του ΑΔΜΗΕ-CIS (εξαιρείται ο τομέας Διαχείρισης Ανθρώπινου Δυναμικού, Μισθοδοσίας και Χρονοαπασχόλησης στον οποίο διατηρείται η ανάγκη μόνο πρόσβασης στα σχετικά δεδομένα του για λόγους δημιουργίας Αναφορών), 
+-	Συντήρηση/υποστήριξη του ΑΔΜΗΕ-CIS για τρία (3) χρόνια.
+•	Άδειες Λογισμικού:
+  Προμήθεια των απαραίτητων SAP αδειών χρήσης και Συντήρησης τύπου Perpetual (αν πρόκειται για νέες, επιπλέον άδειες) &amp; Annual Subscription για τα περιβάλλοντα IaaS &amp; SaaS.
+•	Φιλοξενία:
+Συνέχιση της λειτουργίας του ΑΔΜΗΕ-CIS για τρία (3) χρόνια σε υποδομή IaaS επιλογής του νέου Αναδόχου, με την μορφή αντίστοιχου χρονικού μισθώματος. Η υποδομή IaaS θα πρέπει να έχει τουλάχιστον αντίστοιχη δομή και ίδια ή καλύτερη απόδοση με την υπάρχουσα υποδομή του ΑΔΜΗΕ-CIS.</cbc:Description>
+         <cbc:ProcurementTypeCode listName="contract-nature">services</cbc:ProcurementTypeCode>
+         <cac:RequestedTenderTotal>
+            <cbc:EstimatedOverallContractAmount currencyID="EUR">8480000</cbc:EstimatedOverallContractAmount>
+         </cac:RequestedTenderTotal>
+         <cac:MainCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">72253200</cbc:ItemClassificationCode>
+         </cac:MainCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">72267100</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">72212300</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">72212451</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">72212482</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">72224000</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">48000000</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">72500000</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:RealizedLocation>
+            <cbc:Description languageID="ELL">Ανοιχτή διαδικασία με κριτήριο ανάθεσης την πλέον συμφέρουσα από οικονομική άποψη προσφορά, βάσει της βέλτιστης σχέσης ποιότητας-τιμής.</cbc:Description>
+            <cac:Address>
+               <cbc:CountrySubentityCode listName="nuts">EL303</cbc:CountrySubentityCode>
+               <cac:Country>
+                  <cbc:IdentificationCode listName="country">GRC</cbc:IdentificationCode>
+               </cac:Country>
+            </cac:Address>
+         </cac:RealizedLocation>
+         <cac:PlannedPeriod>
+            <cbc:DurationMeasure unitCode="MONTH">30</cbc:DurationMeasure>
+         </cac:PlannedPeriod>
+         <cac:ContractExtension>
+            <cbc:MaximumNumberNumeric>1</cbc:MaximumNumberNumeric>
+         </cac:ContractExtension>
+      </cac:ProcurementProject>
+   </cac:ProcurementProjectLot>
+</ContractNotice>
