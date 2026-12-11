@@ -15,6 +15,9 @@ Scope and evaluation set only. No application code yet.
 - `eval_cases.json` — the golden set: 10 cases, 5 of them hard, every one with
   its input in the repo
 - `corpus/notices/` — 39 real TED notices, the course corpus
+- `corpus/documents/` — the tender documents, gitignored: 7 notices so far,
+  34 PDFs, 1,486 pages
+- `corpus/esidis_map.tsv` — which ΕΣΗΔΗΣ auction a notice belongs to
 - `corpus/crafted/` — two fabricated inputs, each marked as such: a notice with
   an injected instruction, and a PDF with no text layer
 
@@ -46,6 +49,17 @@ corpus is 30-50 of them.
 The XML notices are small and openly licensed, so they are committed: the
 evaluation has to be reproducible by someone else. The PDF tender documents are
 not, and `corpus/documents/` is ignored.
+
+TED does not serve those documents. They are public on ΕΣΗΔΗΣ without an
+account, but behind an Oracle ADF postback with no URL, so they cannot be
+fetched with an HTTP client: a browser has to click. Only 11 of the 39 notices
+carry an auction id at all, and two of those eleven lead to a missing page, so
+`corpus/esidis_map.tsv` records how each id was found.
+
+All 34 PDFs collected so far carry a text layer, measured with pdftotext across
+946k characters. That is what lets the indexer skip OCR. They also run longer
+than first assumed: the tender document alone is 98 to 255 pages, and a notice
+averages 212 once its clarifications are counted.
 
 The only personal data in a notice is the name of the contracting authority and
 of whoever signed, inside a published document. No anonymisation is needed, and
