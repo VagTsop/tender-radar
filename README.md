@@ -18,6 +18,8 @@ Scope and evaluation set only. No application code yet.
 - `corpus/documents/` — the tender documents, gitignored: 18 notices so far,
   80 PDFs, 3,285 pages
 - `corpus/esidis_map.tsv` — which ΕΣΗΔΗΣ auction a notice belongs to
+- `docs/project_scope.docx` — the scope handed in for the course, in Greek: the
+  problem, the ten tests and the limits, as submitted
 - `corpus/crafted/` — two fabricated inputs, each marked as such: a notice with
   an injected instruction, and a PDF with no text layer
 

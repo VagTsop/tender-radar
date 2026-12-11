@@ -4,3 +4,6 @@
 # evaluation runs on the same input everywhere.
 corpus/notices/*.xml -text
 corpus/crafted/*.xml -text
+
+# The scope document is a zip container: never let eol conversion near it.
+*.docx binary

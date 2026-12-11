@@ -1,5 +1,5 @@
-# Tender documents: the 60-200 page PDF per notice. Tens of thousands of pages,
-# far too large for git. The XML notices under corpus/notices/ are small and
+# Tender documents: the 100-250 page PDF per notice, measured. 94 MB for the 18
+# notices collected so far, and far too large for git. The XML notices under corpus/notices/ are small and
 # openly licensed for reuse, so they are committed: the evaluation set needs
 # them to be reproducible by someone else.
 corpus/documents/
