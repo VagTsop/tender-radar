@@ -62,8 +62,11 @@ base, and a notice that covers several lots matches only the sum of them.
 An id shown as `497012,1` carries a lot suffix, and the URL needs it: without
 the comma the portal answers PageNotFound.
 
-All 56 PDFs collected so far carry a text layer, measured with pdftotext across
-946k characters. That is what lets the indexer skip OCR. They also run longer
+Of the 56 PDFs collected so far, 54 carry a text layer and 2 are scans: 30 and
+84 characters a page, against roughly 640 for a normal one. Both belong to
+628490-2026. So a scanned tender document is not a hypothetical — it is about
+4% of this corpus, which is why `unreadable_document` is a case in the golden
+set rather than an afterthought. They also run longer
 than first assumed: the tender document alone is 98 to 255 pages, and a notice
 averages 212 once its clarifications are counted.
 
