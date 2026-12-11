@@ -15,8 +15,8 @@ Scope and evaluation set only. No application code yet.
 - `eval_cases.json` — the golden set: 10 cases, 5 of them hard, every one with
   its input in the repo
 - `corpus/notices/` — 39 real TED notices, the course corpus
-- `corpus/documents/` — the tender documents, gitignored: 7 notices so far,
-  34 PDFs, 1,486 pages
+- `corpus/documents/` — the tender documents, gitignored: 9 notices so far,
+  36 PDFs, 1,704 pages
 - `corpus/esidis_map.tsv` — which ΕΣΗΔΗΣ auction a notice belongs to
 - `corpus/crafted/` — two fabricated inputs, each marked as such: a notice with
   an injected instruction, and a PDF with no text layer
@@ -56,7 +56,7 @@ fetched with an HTTP client: a browser has to click. Only 11 of the 39 notices
 carry an auction id at all, and two of those eleven lead to a missing page, so
 `corpus/esidis_map.tsv` records how each id was found.
 
-All 34 PDFs collected so far carry a text layer, measured with pdftotext across
+All 36 PDFs collected so far carry a text layer, measured with pdftotext across
 946k characters. That is what lets the indexer skip OCR. They also run longer
 than first assumed: the tender document alone is 98 to 255 pages, and a notice
 averages 212 once its clarifications are counted.
