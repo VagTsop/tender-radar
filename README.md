@@ -15,8 +15,8 @@ Scope and evaluation set only. No application code yet.
 - `eval_cases.json` — the golden set: 10 cases, 5 of them hard, every one with
   its input in the repo
 - `corpus/notices/` — 39 real TED notices, the course corpus
-- `corpus/documents/` — the tender documents, gitignored: 11 notices so far,
-  56 PDFs, 2,357 pages
+- `corpus/documents/` — the tender documents, gitignored: 13 notices so far,
+  60 PDFs, 2,577 pages
 - `corpus/esidis_map.tsv` — which ΕΣΗΔΗΣ auction a notice belongs to
 - `corpus/crafted/` — two fabricated inputs, each marked as such: a notice with
   an injected instruction, and a PDF with no text layer
@@ -62,7 +62,7 @@ base, and a notice that covers several lots matches only the sum of them.
 An id shown as `497012,1` carries a lot suffix, and the URL needs it: without
 the comma the portal answers PageNotFound.
 
-Of the 56 PDFs collected so far, 54 carry a text layer and 2 are scans: 30 and
+Of the 60 PDFs collected so far, 58 carry a text layer and 2 are scans: 30 and
 84 characters a page, against roughly 640 for a normal one. Both belong to
 628490-2026. So a scanned tender document is not a hypothetical — it is about
 4% of this corpus, which is why `unreadable_document` is a case in the golden
