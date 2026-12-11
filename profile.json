@@ -1,0 +1,12 @@
+{
+  "company_id": "example-it",
+  "cpv_accepted_prefixes": ["72", "48"],
+  "budget_eur": {
+    "min": 20000,
+    "max": 500000
+  },
+  "certifications": ["ISO 9001"],
+  "countries": ["GR"],
+  "languages": ["el", "en"],
+  "min_days_to_deadline": 10
+}

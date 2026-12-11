@@ -1,0 +1,23 @@
+# Tender documents: the 60-200 page PDF per notice. Tens of thousands of pages,
+# far too large for git. The XML notices under corpus/notices/ are small and
+# openly licensed for reuse, so they are committed: the evaluation set needs
+# them to be reproducible by someone else.
+corpus/documents/
+
+# Secrets. The provider key lives here and never leaves the machine.
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Editors and OS
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
