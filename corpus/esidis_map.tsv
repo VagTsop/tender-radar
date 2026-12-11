@@ -1,4 +1,4 @@
-# TED publication number	ESIDIS auction id	how the id was found (URI = link in the notice, text = Α/Α in prose)
+# TED publication number	ESIDIS auction id	how the id was found (URI = link in the notice, text = Α/Α in prose, search = ΕΣΗΔΗΣ search by buyer)
 630081-2026	522012	URI
 630704-2026	527106	text
 635506-2026	443003	URI
@@ -9,3 +9,5 @@
 649356-2026	428764	text
 729203-2026	532059	text
 737168-2026	501254	text
+628490-2026	497012,1	search
+640859-2026	436088,1	search
