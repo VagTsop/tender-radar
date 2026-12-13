@@ -100,7 +100,9 @@ V4 = V3 + """
 - cpv_main_accepted: true σημαίνει ότι το κύριο CPV είναι εντός προφίλ.
 - budget_known: false σημαίνει ότι η προκήρυξη δεν δημοσιεύει ποσό.
 - budget_in_range: true σημαίνει εντός του εύρους του προφίλ.
-- days_enough: true σημαίνει ότι ο χρόνος αρκεί.
+- days_enough: true σημαίνει ότι ο χρόνος αρκεί. null σημαίνει ότι δεν
+  υπάρχει προθεσμία, άρα το ερώτημα δεν τίθεται: ΜΗΝ γράψεις ότι ο χρόνος
+  αρκεί ή δεν αρκεί, και μην το αναφέρεις στους λόγους.
 
 Τις εμπιστεύεσαι όπως είναι. ΔΕΝ ξανακάνεις τη σύγκριση, δεν συγκρίνεις
 αριθμούς και δεν αμφισβητείς αυτές τις τέσσερις τιμές — είναι υπολογισμένες,
@@ -141,7 +143,12 @@ def _precheck(facts: NoticeFacts, profile: dict, as_of: date) -> dict:
         "budget_known": budget is not None,
         "budget_in_range": budget is not None and low <= budget <= high,
         "min_days_required": minimum,
-        "days_enough": days is None or days >= minimum,
+        # None, not True, when there is no deadline at all. True would say
+        # "the time suffices" about a notice that has no time — and it did:
+        # an LLM judge caught the screening reporting "the days suffice"
+        # for an award notice whose deadline is null, which it had been
+        # told faithfully. The bug was here, not in the model.
+        "days_enough": None if days is None else days >= minimum,
     }
 
 

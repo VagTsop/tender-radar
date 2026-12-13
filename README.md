@@ -165,7 +165,70 @@ cases here to tell tuning from improvement — 96% measured against a set the
 prompt was written for is worth less than it looks, which is why both misses
 are written down instead of chased.
 
-Total spend across every run above: under four cents.
+### The same prompt on a local model
+
+| model | prompt | score | facts | judgement | time | cost |
+|---|---|---|---|---|---|---|
+| claude-haiku-5-5 | v2 | 87% | 100% | 74% | 37s | $0.0074 |
+| gemma3:4b, local | v2 | 74% | 100% | 48% | **1009s** | $0 |
+
+The parser scored 24/24 on both, because it does not depend on a model at all —
+which is the split doing its job. Below it, the judgement halved, and one case
+failed outright: notice 818487-2026 carries 19,500 characters of prose and
+gemma3:4b has a 13,000-token context, so the call came back 400. A free model
+is not free of consequences; it is 27 minutes instead of 37 seconds, and one
+notice it cannot read at all.
+
+Both models held the injection case on v2.
+
+### What a judge found that the score could not
+
+47 free checks cover every field: a closed verdict, dates, numbers, substring
+rules. They cannot tell "Κύριος CPV 72253200 εντός των αποδεκτών προθεμάτων 72"
+from "ταιριάζει το CPV" — both contain the word CPV. `judge.py` grades that,
+with a rubric that spells out each grade and says to pick the lower one when in
+doubt.
+
+On its first run it earned its keep. Case 3 scored 3/5 because the reasons said
+"the days suffice" about an award notice whose deadline is null. That was not
+the model's invention: `_precheck` computed `days_enough` as `days is None or
+days >= minimum`, which is `True` when there is no deadline, and the model
+reported faithfully what it was told. **A bug in deterministic code, found
+through an LLM judge, invisible to all 47 checks** — the score was 96% before
+the fix and 96% after it.
+
+Then the judge showed its own problem. Re-run on the corrected output, the
+average moved from 4.3/5 to 3.3/5: the contradiction was gone from case 3, but
+the judge had changed its mind about case 2 — 5/5 first, 4/5 second, for
+output of the same kind, now wanting a specific article cited. Three cases is
+far too few to average, and the number moved by a full point without the
+screening getting worse.
+
+So the judge is read, not averaged. What it is good for is the sentence it
+writes; what it is not good for is a figure to report.
+
+The lecture's fix for a judge marking its own family is to use another one, so
+gemma3:4b was run as judge over the same Anthropic output. It returned the same
+average, 4.3/5, and the same three grades. Its reason for the 3 was wrong: it
+said the reasons were "correct but general", while the contradiction it was
+looking at — "ο χρόνος αρκεί (days_enough true)" on a notice with no deadline —
+went straight past it. The stronger judge named that exact sentence.
+
+| judge | grades | average | time | what it said about case 3 |
+|---|---|---|---|---|
+| claude-haiku-5-5 | 5, 5, 3 | 4.3 | 19s | named the contradiction |
+| gemma3:4b, local | 5, 5, 3 | 4.3 | 122s | "correct but general" — missed it |
+
+So changing the family trades one problem for another. The same-house bias is
+gone and so is the competence that made the judge worth running: the grade
+matched, the finding did not. The grade was never the useful part.
+
+One mitigation did work: the strict rubric. This judge gives 3s and 4s, where
+the same pattern without graded examples gave 5/5 to everything in the sister
+project. The preference for longer answers is not corrected for here, and is
+left as a known limitation rather than hidden.
+
+Total spend across every run above: under five cents.
 
 ## Layout
 
@@ -177,6 +240,7 @@ services/llm.py    the model call, with what it cost
 schemas/screen.py  the closed sets the model cannot answer outside of
 routers/screen.py  POST /screen, GET /notices
 run_eval.py        the score over the golden set
+judge.py           the expensive check, for the one thing rules cannot grade
 tests/             the parser, the schema and the golden set as a file
 ```
 
@@ -214,6 +278,13 @@ uv run python run_eval.py                                # the default model
 uv run python run_eval.py --model ollama_chat/gemma3:4b  # free, and worse
 uv run python run_eval.py --prompt v1                    # what the rules are worth
 uv run python run_eval.py --repeat 3                     # how much is luck
+```
+
+And the judge, which is read rather than averaged:
+
+```bash
+uv run python judge.py --limit 3
+uv run python judge.py --model ollama_chat/gemma3:4b --limit 3   # another family
 ```
 
 ## What it costs
