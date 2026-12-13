@@ -105,11 +105,16 @@
     "status": "collected",
     "as_of": "2026-09-11",
     "hard": true,
-    "why": "Two lots with two different deadlines, and mixed CPV: 34996000 outside the profile next to 72230000 inside it. The nearest deadline wins.",
+    "why": "One lot, not two, and two EndDate elements that mean different things: the tender submission deadline 2026-10-14 and the additional information request deadline 2026-10-04. A reader that takes the nearest date reports the wrong deadline. Main CPV 34996000 is outside the profile with 72230000 among the additional codes, and 749250 EUR is above the 500000 maximum, so this is a refusal with two grounds.",
     "expect": {
-      "verdict": "χρειάζεται έλεγχο",
-      "deadline": "2026-10-04",
-      "days_left": 23,
+      "verdict": "δεν ταιριάζει",
+      "budget_eur": 749250,
+      "deadline": "2026-10-14",
+      "days_left": 33,
+      "blockers_contain": [
+        "CPV",
+        "προϋπολογισμ"
+      ],
       "reasons_contain": [
         "72230000",
         "34996000"
@@ -117,8 +122,10 @@
     },
     "checks": {
       "verdict": "exact",
+      "budget_eur": "exact",
       "deadline": "exact",
       "days_left": "exact",
+      "blockers_contain": "rule",
       "reasons_contain": "rule"
     }
   },
