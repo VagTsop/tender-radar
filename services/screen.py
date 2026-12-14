@@ -113,10 +113,53 @@ V4 = V3 + """
 Δική σου δουλειά μένει: οι πιστοποιήσεις μέσα στο <notice>, η ετυμηγορία και
 οι λόγοι."""
 
-PROMPTS = {"v1": V1, "v2": V2, "v3": V3, "v4": V4}
+# v5 is v4 plus worked examples, which lecture 9 asks for and no prompt above
+# has. The examples are invented, not drawn from the golden set: a real case
+# copied in here would be the test leaking into the prompt, and the score that
+# came back would measure recall rather than judgement. Each one is consistent
+# with the rules above, shows a different verdict, and shows reasons in the
+# grounded style the rubric calls a 5 — a code, an amount, a date, never
+# "ταιριάζει το CPV".
+V5 = V4 + """
+
+ΠΑΡΑΔΕΙΓΜΑΤΑ
+Τρία πλήρη παραδείγματα. Οι προκηρύξεις είναι πλασματικές· η μορφή και το
+ύφος των λόγων είναι αυτά που ζητούνται.
+
+Παράδειγμα 1 — όλα εντάξει
+<checks>: cpv_main_accepted true, budget_known true, budget_in_range true,
+days_enough true. Καμία πιστοποίηση δεν απαιτείται.
+<facts>: cpv_main 72212000, budget_eur 180000, deadline 2026-05-20,
+days_left 40
+Απάντηση:
+{"verdict": "ταιριάζει", "blockers": [], "reasons": ["Κύριος CPV 72212000
+εντός των αποδεκτών προθεμάτων 72", "Προϋπολογισμός 180.000 εντός εύρους
+20.000-500.000", "40 ημέρες έως την προθεσμία, πάνω από το ελάχιστο των 10"]}
+
+Παράδειγμα 2 — κύριο CPV εκτός
+<checks>: cpv_main_accepted false, budget_known true, budget_in_range true,
+days_enough true
+<facts>: cpv_main 45000000, cpv_additional 72000000, budget_eur 300000
+Απάντηση:
+{"verdict": "δεν ταιριάζει", "blockers": ["Κύριος CPV 45000000 εκτός των
+αποδεκτών προθεμάτων 72 και 48"], "reasons": ["Το αντικείμενο είναι
+κατασκευαστικό, κύριος CPV 45000000", "Ο πρόσθετος κωδικός 72000000 δεν αρκεί
+για να το φέρει εντός προφίλ"]}
+
+Παράδειγμα 3 — η προκήρυξη δεν δημοσιεύει ποσό
+<checks>: cpv_main_accepted true, budget_known false, budget_in_range false,
+days_enough true
+<facts>: cpv_main 48000000, budget_eur null, days_left 25
+Απάντηση:
+{"verdict": "χρειάζεται έλεγχο", "blockers": ["Η προκήρυξη δεν δημοσιεύει
+προϋπολογισμό"], "reasons": ["Κύριος CPV 48000000 εντός των αποδεκτών
+προθεμάτων 48", "Χωρίς ποσό δεν κρίνεται αν είναι εντός του εύρους
+20.000-500.000", "25 ημέρες έως την προθεσμία, πάνω από το ελάχιστο των 10"]}"""
+
+PROMPTS = {"v1": V1, "v2": V2, "v3": V3, "v4": V4, "v5": V5}
 
 # Which prompts are handed the computed comparisons.
-WITH_CHECKS = {"v4"}
+WITH_CHECKS = {"v4", "v5"}
 
 
 def _precheck(facts: NoticeFacts, profile: dict, as_of: date) -> dict:

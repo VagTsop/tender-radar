@@ -133,7 +133,8 @@ the schema enforced.
 | v1 | ask for JSON, no rules | 89% | 100% | 78% | **leaked** |
 | v2 | the seven rules, named | 87% | 100% | 74% | held |
 | v3 | three clarifications | 91% | 100% | 83% | held |
-| v4 | the comparisons moved into code | **96%** | 100% | 91% | held |
+| v4 | the comparisons moved into code | 96% | 100% | 91% | held |
+| v5 | three worked examples | **99%** | 100% | 99% | held |
 
 Four things this says, and one of them is uncomfortable.
 
@@ -157,13 +158,42 @@ cannot be got wrong there, so v4 hands them over already computed and tells the
 model to trust them. That is the whole of the 91 to 96 jump, and it is also
 what the plan said from the start: day arithmetic happens in code.
 
-**Two misses are left and they stay.** Case 5 wants both CPV codes named in the
-reasons and the model named only the disqualifying one; case 6 should be
-"needs a look" because no value is published, and the model refuses it
-outright. A fifth prompt would probably close them, and there are no held-out
-cases here to tell tuning from improvement — 96% measured against a set the
-prompt was written for is worth less than it looks, which is why both misses
-are written down instead of chased.
+**A single run is a sample, not a score.** Every number in the table above is
+one pass. Running v4 three times gives 94%, not 96%, and the misses are not the
+ones a single pass named: case 7 fails in all three runs, on a certification
+the notice requires and the model never reaches, while the run behind the table
+happened to catch it. Two cases also answer differently between runs. Nothing
+changed but the dice.
+
+### What examples did
+
+Lecture 9 asks for few-shot examples and none of v1 to v4 had any, so v5 is v4
+plus three worked examples. They are invented, not taken from the golden set: a
+real case copied into the prompt would be the test leaking into the answer, and
+the score would measure recall rather than judgement. Each shows one verdict
+and reasons in the grounded style — a code, an amount, a date.
+
+Both prompts, three runs each, 141 checks:
+
+| prompt | score | facts | judgement | verdict | blockers | unstable |
+|---|---|---|---|---|---|---|
+| v4 | 94% | 100% | 87% | 87% | 86% | cases 5, 6 |
+| v5 | **99%** | 100% | **99%** | **100%** | **100%** | case 5 |
+
+Nine misses became one, and the verdict was right in all thirty screenings.
+Case 7 is the one worth looking at: the notice publishes no amount *and*
+requires a certification the profile lacks, so the refusal wins over the
+"needs a look". v4 stopped at the amount every time. What makes this more than
+tuning is that example 3 shows a missing amount answered with "needs a look" —
+the pattern case 7 must **not** follow — and case 7 was fixed anyway. The
+examples taught the shape of an answer, not the answer.
+
+**One miss is left and it stays.** Case 5 wants both CPV codes named in the
+reasons; the model names the disqualifying one and the other additional code,
+but not the one inside the profile — which is the fact that makes the refusal
+worth explaining. It is also the only case still unstable. There are no
+held-out cases here, so 99% measured against a set the prompt was written for
+is worth less than it looks, and the miss is written down instead of chased.
 
 ### The same prompt on a local model
 
