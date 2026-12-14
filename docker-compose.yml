@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    container_name: tender-radar
+    # Plain string, not the path:/required: form: that needs Compose 2.24 and
+    # the Docker installed here is older. The file has to exist.
+    env_file:
+      - .env
+    environment:
+      # The local model runs on the host, not in this container.
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"

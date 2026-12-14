@@ -17,6 +17,11 @@ Verdict = Literal["ταιριάζει", "δεν ταιριάζει", "χρειά
 
 VERDICTS: tuple[str, ...] = ("ταιριάζει", "δεν ταιριάζει", "χρειάζεται έλεγχο")
 
+# Closed here as well, so an unknown version is a 422 from the request model
+# rather than a KeyError reaching the prompt table as a 500. The service
+# asserts that this list and that table stay in step.
+PromptVersion = Literal["v1", "v2", "v3", "v4", "v5"]
+
 
 class Judgement(BaseModel):
     """What the model decides. Everything else is read from the notice.
@@ -80,7 +85,12 @@ class ScreenRequest(BaseModel):
                     "what makes a screening reproducible",
     )
     model: str | None = Field(default=None, description="Override the default model")
-    prompt: str = Field(default="v2", description="Which prompt version to use")
+    # v5 because it is the version that was measured best: 99% over three runs
+    # against v4's 94%. A default that is not the measured best means the
+    # evaluation never reached the thing people actually call.
+    prompt: PromptVersion = Field(
+        default="v5", description="Which prompt version to use"
+    )
 
 
 class ScreenResponse(BaseModel):

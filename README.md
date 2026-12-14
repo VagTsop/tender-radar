@@ -188,6 +188,27 @@ tuning is that example 3 shows a missing amount answered with "needs a look" —
 the pattern case 7 must **not** follow — and case 7 was fixed anyway. The
 examples taught the shape of an answer, not the answer.
 
+### What running it in a container exposed
+
+Two bugs, neither of which any test caught, and both found by calling the
+container rather than reading the code.
+
+The API was serving **v2**. The default on `ScreenRequest` had said `"v2"`
+since before the prompt work, so every measurement from v3 to v5 improved a
+version nobody was calling: the first screening through the container came back
+`χρειάζεται έλεγχο` with a blocker reading "31 days, above the minimum of 10,
+so there is no time blocker" — reasoning written into a field that means
+*obstacles*, which is the exact v2 failure. The default is now v5, the version
+that measured best. A default that is not the measured best means the
+evaluation never reached the thing people actually call.
+
+An unknown prompt version was a **500**. `prompt` was a free `str` going
+straight into `PROMPTS[prompt]`, so `{"prompt": "v99"}` raised `KeyError` and
+the server answered with an internal error for what is plainly a bad request.
+It is a `Literal` now and answers 422, and the service asserts at import that
+the literal and the prompt table still agree, so adding a sixth prompt to one
+and not the other fails at startup rather than at the first request for it.
+
 **One miss is left and it stays.** Case 5 wants both CPV codes named in the
 reasons; the model names the disqualifying one and the other additional code,
 but not the one inside the profile — which is the fact that makes the refusal
@@ -272,6 +293,8 @@ routers/screen.py  POST /screen, GET /notices
 run_eval.py        the score over the golden set
 judge.py           the expensive check, for the one thing rules cannot grade
 tests/             the parser, the schema and the golden set as a file
+Dockerfile         the image: dependencies, then code, then the notices
+docker-compose.yml one service, the key from .env, port 8000
 ```
 
 ## How to run
@@ -281,6 +304,20 @@ uv sync --group dev
 cp .env.example .env          # then fill in your API key
 uv run fastapi dev main.py
 ```
+
+Or in a container, which needs no Python on the machine at all:
+
+```bash
+cp .env.example .env          # then fill in your API key
+docker compose up -d --build
+curl http://localhost:8000/api/v1/health
+```
+
+The image carries the 39 XML notices and the evaluation, but not the 94 MB of
+tender documents under `corpus/documents/`: no current code path reads them,
+they are gitignored, and leaving them out makes the image about sixty times
+smaller for identical behaviour. When indexing lands they come in here or
+arrive as a mounted volume.
 
 Swagger at <http://localhost:8000/docs>. A screening of a notice already in the
 corpus, as of a chosen day:
@@ -308,6 +345,13 @@ uv run python run_eval.py                                # the default model
 uv run python run_eval.py --model ollama_chat/gemma3:4b  # free, and worse
 uv run python run_eval.py --prompt v1                    # what the rules are worth
 uv run python run_eval.py --repeat 3                     # how much is luck
+```
+
+Inside the container the same commands work with `docker compose exec api`
+in front, which is the point of shipping the evaluation with the image:
+
+```bash
+docker compose exec api python run_eval.py --repeat 3
 ```
 
 And the judge, which is read rather than averaged:

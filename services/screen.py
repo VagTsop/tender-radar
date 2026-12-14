@@ -11,12 +11,13 @@ verdict, the blockers behind it and the reasons for it.
 from __future__ import annotations
 
 import json
+from typing import get_args
 from datetime import date
 
 from pydantic import ValidationError
 
 from core.config import settings
-from schemas.screen import Judgement, Screening, VERDICTS
+from schemas.screen import Judgement, PromptVersion, Screening, VERDICTS
 from services.llm import LLMError, call_model, supports_schema
 from services.ted import NoticeFacts, UnreadableNotice, read_notice, resolve
 
@@ -157,6 +158,11 @@ days_enough true
 20.000-500.000", "25 ημέρες έως την προθεσμία, πάνω από το ελάχιστο των 10"]}"""
 
 PROMPTS = {"v1": V1, "v2": V2, "v3": V3, "v4": V4, "v5": V5}
+
+# The request model closes the same set. If a prompt is added to one and not
+# the other, the import fails here rather than at the first request that asks
+# for it.
+assert set(PROMPTS) == set(get_args(PromptVersion)), "PROMPTS and PromptVersion disagree"
 
 # Which prompts are handed the computed comparisons.
 WITH_CHECKS = {"v4", "v5"}
@@ -319,7 +325,7 @@ async def screen_notice(
     notice: str,
     as_of: date | None = None,
     model: str | None = None,
-    prompt: str = "v2",
+    prompt: PromptVersion = "v5",
     force_level: str | None = None,
 ) -> dict:
     """Screen one notice. Raises UnreadableNotice or LLMError; never guesses.

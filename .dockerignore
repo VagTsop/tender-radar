@@ -1,0 +1,22 @@
+# Secrets never enter an image layer.
+.env
+.env.*
+!.env.example
+
+# The tender documents are 94 MB of PDF and no current code path reads them:
+# they are the corpus the retrieval work will index. Leaving them out makes
+# the image about sixty times smaller for exactly the same behaviour. When
+# indexing lands, they come in here or arrive as a mounted volume.
+corpus/documents/
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.git/
+.gitignore
+.idea/
+tests/
+pytest.ini
+docs/
