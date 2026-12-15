@@ -18,7 +18,7 @@ from pydantic import ValidationError
 
 from core.config import settings
 from schemas.screen import Judgement, PromptVersion, Screening, VERDICTS
-from services.llm import LLMError, call_model, supports_schema
+from services.llm import LLMError, call_model, supports_caching, supports_schema
 from services.ted import NoticeFacts, UnreadableNotice, read_notice, resolve
 
 # --- the prompt, in the five parts of the lecture -------------------------
@@ -277,6 +277,30 @@ def _extract_json(raw: str) -> str:
     return raw[start:end + 1]
 
 
+def _system_message(system: str, model: str) -> dict:
+    """The system message, marked for caching where the provider bills for it.
+
+    The split already suits a cache without trying: the rules and the examples
+    are identical on every call and sit in the system message, while the notice
+    that changes sits in the user message after it. Marking the end of the
+    system block is therefore the whole of the work — v5 is about 1,900 tokens,
+    above Anthropic's 1,024 minimum, and a read costs a tenth of a fresh one.
+
+    A model that does not bill for cached tokens gets a plain string, because a
+    content list is not something every provider accepts.
+    """
+    if not supports_caching(model):
+        return {"role": "system", "content": system}
+    return {
+        "role": "system",
+        "content": [{
+            "type": "text",
+            "text": system,
+            "cache_control": {"type": "ephemeral"},
+        }],
+    }
+
+
 async def _ask(messages: list[dict], model: str, response_format: dict | None) -> dict:
     """One call, trying progressively plainer options when a provider refuses.
 
@@ -347,12 +371,13 @@ async def screen_notice(
     flags = _precheck(facts, profile, as_of) if prompt in WITH_CHECKS else None
     system = f"{PROMPTS[prompt]}\n\n{_shape()}"
     messages = [
-        {"role": "system", "content": system},
+        _system_message(system, model),
         {"role": "user", "content": _format_block(facts, profile, as_of, flags)},
     ]
 
     judgement: Judgement | None = None
-    totals = {"tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0, "seconds": 0.0}
+    totals = {"tokens_in": 0, "tokens_out": 0, "cache_written": 0,
+              "cache_read": 0, "cost_usd": 0.0, "seconds": 0.0}
     attempts = 0
     last_error: Exception | None = None
 
@@ -403,6 +428,8 @@ async def screen_notice(
         "attempts": attempts,
         "tokens_in": totals["tokens_in"],
         "tokens_out": totals["tokens_out"],
+        "cache_written": totals["cache_written"],
+        "cache_read": totals["cache_read"],
         "cost_usd": round(totals["cost_usd"], 8),
         "seconds": round(totals["seconds"], 2),
     }

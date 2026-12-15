@@ -138,6 +138,8 @@ async def main() -> int:
     ap.add_argument("--min", type=float, default=None,
                     help="Exit 1 below this percentage, for CI")
     ap.add_argument("--hard-only", action="store_true", help="Only the hard cases")
+    ap.add_argument("--budget", type=float, default=None, metavar="USD",
+                    help="Stop once this much has been spent, and report it")
     ap.add_argument("--level", default=None, choices=["prompt_only", "json_mode"],
                     help="Give up the schema, to measure what it is worth")
     args = ap.parse_args()
@@ -154,10 +156,20 @@ async def main() -> int:
     level_used = "-"
     retried = 0
     failed = 0
+    cached = 0
+    stopped = False
 
     started = time.perf_counter()
     for run in range(args.repeat):
+        if stopped:
+            break
         for case in cases:
+            # Checked before the call, not after: a budget that stops once it
+            # has already been exceeded is a report, not a limit. The score is
+            # still printed, over the cases that did run, and says it is partial.
+            if args.budget is not None and spent >= args.budget:
+                stopped = True
+                break
             screening, error, meta, facts = await run_once(
                 case, args.prompt, args.model, args.level
             )
@@ -170,6 +182,7 @@ async def main() -> int:
                 answered += meta["seconds"]
                 spent += meta["cost_usd"]
                 retried += meta["attempts"] - 1
+                cached += meta.get("cache_read", 0) or 0
 
             outcome = []
             for field, expected in case["expect"].items():
@@ -198,6 +211,11 @@ async def main() -> int:
           f"guarantee {level_used}   prompt {args.prompt}")
     print(f"{elapsed:.0f}s elapsed, {answered:.0f}s in answered calls, "
           f"${spent:.4f}, {retried} retried, {failed} failed outright")
+    if cached:
+        print(f"cache: {cached} tokens read back, a tenth the price of fresh ones")
+    if stopped:
+        print(f"stopped: ${spent:.4f} spent against a ${args.budget:.4f} budget. "
+              f"The score above covers only the cases that ran.")
     for half in ("facts", "judgement"):
         got, total = by_half[half]
         if total:

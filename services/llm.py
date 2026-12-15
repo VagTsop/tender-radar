@@ -95,15 +95,41 @@ async def call_model(
     seconds = time.perf_counter() - start
 
     usage = response.usage
+    # Anthropic reports the two cache figures separately from prompt_tokens, and
+    # names them differently depending on the path the call took. Both are read
+    # defensively: a provider that caches nothing simply reports zero, which is
+    # the truth rather than a missing value.
+    written = getattr(usage, "cache_creation_input_tokens", 0) or 0
+    read = getattr(usage, "cache_read_input_tokens", 0) or 0
+    if not read:
+        details = getattr(usage, "prompt_tokens_details", None)
+        read = getattr(details, "cached_tokens", 0) or 0
     return {
         "answer": response.choices[0].message.content,
         "model": model,
         "finish_reason": response.choices[0].finish_reason,
         "tokens_in": usage.prompt_tokens,
         "tokens_out": usage.completion_tokens,
+        "cache_written": written,
+        "cache_read": read,
         "cost_usd": round(_price(response), 8),
         "seconds": round(seconds, 2),
     }
+
+
+def supports_caching(model: str) -> bool:
+    """Whether this model is billed for cached tokens, and so can cache at all.
+
+    Asked of the price list rather than a provider name: a model that publishes
+    a cache read price is a model whose provider honours cache_control, and a
+    local one publishes none. LiteLLM 1.113 has no supports_prompt_caching to
+    ask instead.
+    """
+    try:
+        info = litellm.get_model_info(model=model)
+    except Exception:
+        return False
+    return bool(info.get("cache_read_input_token_cost"))
 
 
 def supports_schema(model: str) -> bool:
