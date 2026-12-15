@@ -153,7 +153,7 @@ the schema enforced.
 
 Four things this says, and one of them is uncomfortable.
 
-**The parser never missed.** 24 of the 47 checks are value, deadline and days
+**The parser never missed.** 23 of the 47 checks are value, deadline and days
 left, read from the XML, and they were 100% in every run at no cost. Writing
 the deadline rule took one measurement: TED 630704-2026 publishes both a
 submission deadline and an earlier deadline for requesting information, and
@@ -253,7 +253,7 @@ is worth less than it looks, and the miss is written down instead of chased.
 | claude-haiku-5-5 | v2 | 87% | 100% | 74% | 37s | $0.0074 |
 | gemma3:4b, local | v2 | 74% | 100% | 48% | **1009s** | $0 |
 
-The parser scored 24/24 on both, because it does not depend on a model at all —
+The parser scored 23/23 on both, because it does not depend on a model at all —
 which is the split doing its job. Below it, the judgement halved, and one case
 failed outright: notice 818487-2026 carries 19,500 characters of prose and
 gemma3:4b has a 13,000-token context, so the call came back 400. A free model
