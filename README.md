@@ -246,6 +246,40 @@ worth explaining. It is also the only case still unstable. There are no
 held-out cases here, so 99% measured against a set the prompt was written for
 is worth less than it looks, and the miss is written down instead of chased.
 
+### The sentence in an example that cost six points
+
+The evaluation dropped from 141/141 to 132/141 with nothing changed on this
+side. Every miss was the same case, and the model's blocker claimed the notice
+required a certification the profile lacked. The notice names no certification
+at all — `grep` finds none.
+
+Caching was the obvious suspect and was innocent: the case failed 0/6 with it
+and 0/6 without. Stashing every local change and running against the last
+commit failed 0/6 too. Across the prompts the split was clean — v4 passed 4/4,
+v5 failed 0/4 — which placed it in the thirty-four lines v5 adds, its three
+worked examples.
+
+One of them was the whole of it. Example 1 described its checks as
+`days_enough true. Καμία πιστοποίηση δεν απαιτείται.` — a certification
+statement sitting inside the `<checks>` line, where a real `<checks>` block has
+no such field. The model appears to look for it, fail to find it, conclude the
+judgement is therefore its own to make, and read a requirement into the
+notice's talk of *high-quality services* beside a profile holding ISO 9001.
+
+Deleting that one sentence took the case from 0/5 to 5/5, and the evaluation to
+140, 139 and 141 over three runs. Moving the sentence out of the checks and
+into a `<notice>` line instead, which seemed the tidier repair, only reached
+3/5: mentioning certifications in a worked example at all is enough to send the
+model hunting for one. The rule itself was never in question and is still
+stated where it belongs — if all four checks pass and no certification is
+missing, blockers are empty.
+
+Two things worth keeping from this. An example that shows a field the real
+input never carries teaches the model to expect it, and reassurance inside an
+example is not free. And the defect was latent for days: the same prompt scored
+141/141 that morning. Three runs of a ten-case set is a sample, and it did not
+catch this until the model's own drift stopped hiding it.
+
 ### What caching cost, and what Greek costs
 
 The prompt splits in two without being arranged to: the rules and the three

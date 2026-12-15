@@ -129,7 +129,7 @@ V5 = V4 + """
 
 Παράδειγμα 1 — όλα εντάξει
 <checks>: cpv_main_accepted true, budget_known true, budget_in_range true,
-days_enough true. Καμία πιστοποίηση δεν απαιτείται.
+days_enough true.
 <facts>: cpv_main 72212000, budget_eur 180000, deadline 2026-05-20,
 days_left 40
 Απάντηση:
