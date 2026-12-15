@@ -48,11 +48,23 @@ against the golden set.
    to compare a notice against.
 3. **`POST /screen`** — notice plus profile in, structured verdict out.
 4. **`search_tenders(cpv, country, date_from)`** — the model calls the TED API
-   itself to find new notices.
-5. **`days_until(deadline)`** — day arithmetic happens in code, not in the model.
+   itself to find new notices. *Not built yet, and no tool is wired up at all:
+   there is no tool definition, no `tools=` in any call, and nothing the model
+   can invoke.* The corpus is collected by hand against the same search API,
+   which is anonymous and needs no key.
+5. **Day arithmetic in code, never in the model** — this one is built, as
+   `Notice.days_left(as_of)` in `services/ted.py`, called before the prompt is
+   assembled and handed to the model already computed. It is a method rather
+   than a tool: the model never decides to call it. v3's two remaining misses
+   were both arithmetic, and moving the comparison into code is what took the
+   score from 91 to 96.
 
-Both tools are read-only. The service proposes; a person decides. It does not
-submit a bid, send mail, price the work, or run OCR.
+Nothing here writes. The service proposes; a person decides. It does not submit
+a bid, send mail, price the work, or run OCR.
+
+So of the two paths the course offers — retrieval over your own documents, or
+tools and an agent — this project has taken neither yet. Both are listed above
+because both are planned; neither is claimed as working.
 
 ## Data
 
