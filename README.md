@@ -246,6 +246,29 @@ worth explaining. It is also the only case still unstable. There are no
 held-out cases here, so 99% measured against a set the prompt was written for
 is worth less than it looks, and the miss is written down instead of chased.
 
+### What caching cost, and what Greek costs
+
+The prompt splits in two without being arranged to: the rules and the three
+examples are identical on every call and sit in the system message, the notice
+that changes sits after it. Marking the end of that block is the whole of the
+work. Three screenings of one notice in a row:
+
+| call | written | read | cost |
+|---|---|---|---|
+| 1 | 4,629 | 0 | $0.000916 |
+| 2 | 0 | 4,629 | $0.000381 |
+| 3 | 0 | 4,629 | $0.000377 |
+
+**4,629 of the 7,106 input tokens are constant**, not the 1,899 first estimated
+from three characters to the token. Greek runs about 1.2. The estimate was out
+by a factor of two and a half, in the direction that made caching look not worth
+doing.
+
+The first call costs 14% more, by the write premium, and every call within five
+minutes costs 58% less. So this is a win for the evaluation, where thirty calls
+land inside eighty seconds, and a loss for a single screening in an idle hour.
+`--repeat 3` fell from $0.0278 to $0.0162.
+
 ### The same prompt on a local model
 
 | model | prompt | score | facts | judgement | time | cost |
