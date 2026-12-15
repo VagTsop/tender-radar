@@ -28,7 +28,7 @@ from pathlib import Path
 # prints. Reconfiguring here keeps the report readable everywhere.
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-from schemas.screen import Screening  # noqa: E402
+from schemas.screen import Screening, ScreenRequest  # noqa: E402
 from services.llm import LLMError  # noqa: E402
 from services.screen import PROMPTS, screen_notice  # noqa: E402
 from services.ted import (  # noqa: E402
@@ -127,7 +127,12 @@ async def run_once(case: dict, prompt: str, model: str | None, level: str | None
 
 async def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--prompt", default="v2", choices=sorted(PROMPTS))
+    # Taken from the request model rather than written again here. Three
+    # places used to name a default prompt and they drifted: the API served
+    # v5 while a bare run_eval.py still measured v2, so the number being
+    # reported was not the number being served. One source, no drift.
+    ap.add_argument("--prompt", default=ScreenRequest.model_fields["prompt"].default,
+                    choices=sorted(PROMPTS))
     ap.add_argument("--model", default=None, help="LiteLLM model name")
     ap.add_argument("--repeat", type=int, default=1, help="Runs per case")
     ap.add_argument("--min", type=float, default=None,

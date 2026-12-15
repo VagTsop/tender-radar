@@ -212,6 +212,21 @@ It is a `Literal` now and answers 422, and the service asserts at import that
 the literal and the prompt table still agree, so adding a sixth prompt to one
 and not the other fails at startup rather than at the first request for it.
 
+A third default disagreed, and it was the one being reported. `run_eval.py`
+took `--prompt` with a default of `"v2"` written out by hand, while the request
+model and `screen_notice` had moved to v5. So `python run_eval.py` with no flag
+measured the worst prompt in the table while the API served the best, and the
+first evaluation run inside the container came back full of v2's signature:
+reasoning written into `blockers` ("31 days, above the minimum of 10, so there
+is no time blocker") and blockers that refute themselves ("CPV 48600000 outside
+the accepted prefixes 72 and 48 (48600000 is in 48, so inside)"). The flag now
+reads its default from `ScreenRequest`, so there is one source for it.
+
+Rebuilt with that fix, `docker compose exec api python run_eval.py --repeat 3`
+scores **141/141**. Set against the 140/141 measured outside the container, the
+pair is the point rather than the higher number: three runs is still a sample,
+and the one unstable case landed right this time.
+
 **One miss is left and it stays.** Case 5 wants both CPV codes named in the
 reasons; the model names the disqualifying one and the other additional code,
 but not the one inside the profile — which is the fact that makes the refusal
