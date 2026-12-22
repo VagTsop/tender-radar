@@ -73,5 +73,65 @@
     "query": "ti eggyitiki zitaei o Dimos Aliartou;",
     "expected": "TR44",
     "why": "Greeklish, που είναι ο δύσκολος έλεγχος για τα embeddings."
+  },
+  {
+    "query": "Ποιος ζητάει πιστοποίηση για τη διαχείριση προσωπικών δεδομένων;",
+    "expected": "TR40",
+    "hard": true,
+    "why": "ISO 27701 is the privacy standard and the passage names only the number. Nothing in the question appears in the text: it has to be known, not matched."
+  },
+  {
+    "query": "Ποιος ζητάει πρότυπο για τη διαχείριση υπηρεσιών πληροφορικής;",
+    "expected": "TR16",
+    "hard": true,
+    "why": "ISO 20000, by the same trick, and the only passage that carries it."
+  },
+  {
+    "query": "Ποιος δήμος ζητάει ISO 27001 στην έκδοση του 2022;",
+    "expected": "TR31",
+    "hard": true,
+    "why": "TR31 and TR37 differ in one token, 27001:2022 against 27001:2013, and are otherwise the same template. A version number is a thin signal to hang a retrieval on. TR40 also carries 2022, so 'δήμος' has to do work too."
+  },
+  {
+    "query": "poios dimos zitaei ISO 27001 tou 2022;",
+    "expected": "TR31",
+    "hard": true,
+    "why": "The one-token difference again, this time in Latin letters: the two failures that the search has shown, stacked."
+  },
+  {
+    "query": "Πόσο είναι το έργο της Ενιαίας Αρχής χωρίς τον ΦΠΑ;",
+    "expected": "TR07",
+    "hard": true,
+    "why": "The passage holds 270.000,00€ without VAT and 334.800,00€ with it. Retrieval can only bring the passage; which figure is read is the screening's problem, and the verdict flips on it."
+  },
+  {
+    "query": "What is the contract value before VAT for the single authority maintenance tender?",
+    "expected": "TR07",
+    "hard": true,
+    "why": "The same passage across both a language and a paraphrase: 'single authority' for Ενιαία Αρχή Δημοσίων Συμβάσεων, which no passage spells that way."
+  },
+  {
+    "query": "Πού γράφει ένα τοις εκατό ολογράφως αλλά δείχνει 2% στο ποσοστό;",
+    "expected": "TR44",
+    "hard": true,
+    "why": "The document contradicts itself in one sentence: «το ένα τοις εκατό (2%)». A real defect in a published tender, and the question is about the defect rather than about the topic."
+  },
+  {
+    "query": "Ποιες πιστοποιήσεις ζητάει ο Δήμος Μακρακώμης;",
+    "expected": "TR25",
+    "hard": true,
+    "why": "TR25 is character-for-character identical to TR04, the Aspropyrgos passage. The text cannot distinguish them, so the only thing that can is the municipality in the question matching the one in the stored question."
+  },
+  {
+    "query": "Έχω μόνο ISO 9001. Τι μου λείπει για τον διαγωνισμό του Ασπροπύργου;",
+    "expected": "TR04",
+    "hard": true,
+    "why": "Asked from the bidder's side rather than the tender's, and the answer is what the passage holds minus what the bidder states."
+  },
+  {
+    "query": "Ποιος ζητάει ασφάλεια πληροφοριών και ποιότητα αλλά όχι περιβαλλοντική διαχείριση;",
+    "expected": "TR28",
+    "hard": true,
+    "why": "Negation, which embeddings are known to drop. TR28 is the only passage holding exactly 27001 and 9001 and no 14001; the absence is the answer."
   }
 ]

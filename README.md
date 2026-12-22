@@ -378,9 +378,9 @@ because reading them means retrieval, and retrieval means an index.
 
 ```
 54 passages   3 topics from each of the 18 notices that has a main document
-15 cases      including one in English and one in greeklish
-hit@1  15/15 = 100% with bge-m3, 11/15 = 73% with embeddinggemma
-hit@3  15/15 = 100% with bge-m3, 14/15 = 93% with embeddinggemma
+25 cases      15 plain, 10 written to fail; one English, two greeklish
+hit@1  20/25 = 80% with bge-m3, 16/25 = 64% with embeddinggemma
+hit@3  23/25 = 92% with bge-m3, 20/25 = 80% with embeddinggemma
 ```
 
 Every passage carries the file and the page it was lifted from, so an answer
@@ -454,6 +454,68 @@ So `EMBED_MODEL` now defaults to bge-m3, measured rather than assumed, and
 ```bash
 python eval_search.py --model ollama/embeddinggemma
 ```
+
+### Ten harder cases, and what they exposed
+
+Fifteen cases that everything passes is not a measurement, so ten were written
+to fail: a standard identified by what it is for rather than its number, two
+passages differing in a single token, a figure that appears with and without
+VAT, a question asked from the bidder's side, a negation, and the greeklish
+and cross-language cases stacked on top of the others.
+
+| | easy hit@1 | hard hit@1 | hard hit@3 | all hit@3 |
+|---|---|---|---|---|
+| embeddinggemma | 11/15 = 73% | 5/10 = 50% | 6/10 = 60% | 20/25 = 80% |
+| bge-m3 | **15/15 = 100%** | 5/10 = 50% | **8/10 = 80%** | **23/25 = 92%** |
+
+The row that matters is the third column of the first two: **on the hard cases
+the two models tie at 5/10.** Everything that separated them lives in the easy
+set. bge-m3's remaining advantage is hit@3 — it keeps the right passage within
+reach where the other loses it entirely — which is the number RAG actually
+needs, but it is a narrower claim than 15/15 against 11/15 suggested.
+
+What both fail at is the same thing, and it is not Greek:
+
+- *Which tender wants certification for handling personal data?* → neither
+  finds it. The passage says ISO 27701 and nothing more. The question never
+  says 27701, and an embedding model does not know that 27701 is the privacy
+  standard. Same for ISO 20000 and IT service management.
+- *Which municipality wants ISO 27001 in the 2022 edition?* → bge-m3 puts it
+  third, embeddinggemma misses. Two passages here differ in exactly one token,
+  `27001:2022` against `27001:2013`, and a version number barely moves a vector
+  built from 800 characters of boilerplate.
+
+That is a knowledge gap, not a language gap, and no embedding model closes it.
+What closes it is a keyword filter beside the vector search, or a glossary that
+expands "personal data" to 27701 before the query is embedded. Worth knowing
+before reaching for a bigger model.
+
+Three of the hard cases passed where they were expected to fail. The two
+identical template passages are told apart correctly, because the municipality
+in the stored question does the work the identical text cannot. The negation
+case lands first. And the contradiction case — the tender that writes «το ένα
+τοις εκατό (2%)», one percent in words and two in digits — comes back first,
+which is a defect in a published Greek tender that the index now has on record.
+
+### What hit@k does not measure
+
+An audit of the 54 passages against their own topics found **five whose answer
+does not discuss the topic its question asks about**. The extractor takes 820
+characters around a keyword match, and sometimes the keyword appears in a
+clause about something else — a passage filed under certifications that is
+really about consortium arrangements, one under contract terms that is about
+relying on a third party's capacity.
+
+One of the five, TR34, is the expected answer of an easy case that both models
+return first. So that case counts as a hit at hit@1 and hit@3 while the
+retrieved passage cannot answer the question asked. **hit@k measures whether
+the right passage was found, not whether it holds the answer.** The real
+answer rate is therefore below the 92% above, by at least that one case.
+
+This is a chunking defect, not a retrieval one, and it is the next thing to
+fix: match the window to the clause rather than to a character count. It is
+recorded here rather than quietly corrected because a number whose limits are
+not stated is worth less than a smaller number whose limits are.
 
 ### The template problem
 

@@ -28,23 +28,34 @@ query_vectors = embed([case["query"] for case in cases], model)
 
 print(f"{model} | {len(faq)} κομμάτια | {len(cases)} δοκιμές\n")
 
-hit1 = 0
-hits = 0
+# Counted apart, because a set that mixes them reports one number for two
+# different questions: whether the search works, and where it breaks.
+tally = {False: [0, 0, 0], True: [0, 0, 0]}
 for case, vector in zip(cases, query_vectors):
     found = [item["id"] for _, item in top_k(vector, faq, faq_vectors, k)]
     first = found[0] == case["expected"]
     within = case["expected"] in found
-    hit1 += first
-    hits += within
+    row = tally[bool(case.get("hard"))]
+    row[0] += 1
+    row[1] += first
+    row[2] += within
     mark = "✓" if first else ("~" if within else "✗")
-    print(f"{mark} {case['query'][:46]:<47} περίμενα {case['expected']}, βρήκε {found}")
+    tag = "δύσκολη" if case.get("hard") else "       "
+    print(f"{mark} {tag} {case['query'][:44]:<45} περίμενα {case['expected']}, βρήκε {found}")
     if not within:
         # A miss is the useful output of this script, so say what it preferred
         # rather than only that it was wrong.
         best = {item["id"]: item for item in faq}[found[0]]
         print(f"    προτίμησε: {best['question'][:72]}")
 
+print()
+for hard, label in ((False, "εύκολες"), (True, "δύσκολες")):
+    n, h1, hk = tally[hard]
+    if n:
+        print(f"{label:9} hit@1 {h1}/{n} = {100 * h1 / n:3.0f}%   "
+              f"hit@{k} {hk}/{n} = {100 * hk / n:3.0f}%")
 n = len(cases)
-print(f"\nhit@1: {hit1}/{n} = {100 * hit1 / n:.0f}%  |  "
-      f"hit@{k}: {hits}/{n} = {100 * hits / n:.0f}%  |  "
-      f"{time.perf_counter() - start:.1f}s")
+h1 = tally[False][1] + tally[True][1]
+hk = tally[False][2] + tally[True][2]
+print(f"{'σύνολο':9} hit@1 {h1}/{n} = {100 * h1 / n:3.0f}%   "
+      f"hit@{k} {hk}/{n} = {100 * hk / n:3.0f}%   {time.perf_counter() - start:.1f}s")
