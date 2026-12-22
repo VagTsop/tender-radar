@@ -368,6 +368,79 @@ left as a known limitation rather than hidden.
 
 Total spend across every run above: under fifteen cents.
 
+## Searching the documents
+
+The screening above reads the TED XML and nothing else. The tender documents
+beside it — 3,285 pages across 18 notices — were collected and then not used,
+because reading them means retrieval, and retrieval means an index.
+
+`search/` is that index, and it is measured rather than assumed.
+
+```
+54 passages   3 topics from each of the 18 notices that has a main document
+15 cases      including one in English and one in greeklish
+hit@1  11/15 = 73%
+hit@3  14/15 = 93%
+```
+
+Every passage carries the file and the page it was lifted from, so an answer
+built on one can be checked against the document rather than believed.
+
+### What the questions are not
+
+The fifteen cases deliberately avoid the wording in the index. They ask for
+*λεφτά* where the document says *εκτιμώμενη αξία*, for how long a project
+*κρατάει* where it says *διάρκεια*, and when someone *παίρνει τα χρήματά του*
+where it says *τρόπος πληρωμής*. A case that reuses the indexed phrasing
+measures string matching and reports it as meaning.
+
+### Where it fails, and why that is the interesting part
+
+The one outright miss is the greeklish question, which is what the lecture
+predicts. The scores say more than the miss does: for `ti eggyitiki zitaei o
+Dimos Aliartou` the top three score 0.23, 0.21 and 0.20 — flat, and low. The
+model has no signal and is close to picking at random. The same question in
+Greek scores 0.46, 0.44, 0.43: twice as high, and still flat.
+
+Which is the second finding, and the one worth keeping. **In Greek it also
+fails.** The question names a municipality and a topic; the index holds a
+passage with both. What comes back instead is the right municipality with the
+wrong topic, then the right topic with the wrong municipality. A vector is one
+average of meaning, so it cannot hold two conditions at once and insist on
+both. Three of the four hit@1 misses are this same shape.
+
+English, by contrast, works perfectly: *What quality certifications does the
+Aspropyrgos tender require?* returns the Greek passage first. Crossing
+languages is easy for this model; crossing scripts is not.
+
+### The template problem
+
+Two passages in the index are character-for-character identical and come from
+different municipalities — Aspropyrgos and Makrakomi, pages 22 and 21 of their
+respective tenders. Two more are 99% identical. Greek tender documents are
+built from the same official template, so the certification clause is copied
+verbatim between them.
+
+The text alone therefore cannot say which tender it belongs to. Only the
+metadata can, which is the argument for carrying the notice, file and page on
+every passage rather than storing the text by itself.
+
+### Running it
+
+```bash
+ollama pull embeddinggemma
+cd search
+python build_index.py     # 54 passages, 768 dimensions, 37s, 0.5 MB
+python eval_search.py
+python search.py "χρειάζομαι ISO για τον Ασπρόπυργο"
+```
+
+The index is a JSON file, not Chroma. Slide 28 of the lecture offers a list in
+memory for a few hundred items and 54 is that; chromadb would pull onnxruntime
+into an image that serves an API and nothing else. It is keyed by id rather
+than by position, so a passage inserted into the middle of `faq.json` cannot
+silently shift every answer.
+
 ## Layout
 
 ```
@@ -378,6 +451,8 @@ services/llm.py    the model call, with what it cost
 schemas/screen.py  the closed sets the model cannot answer outside of
 routers/screen.py  POST /screen, GET /notices
 run_eval.py        the score over the golden set
+search/            embedding search over the tender documents: passages,
+                   cases, the index, and hit@k
 judge.py           the expensive check, for the one thing rules cannot grade
 tests/             the parser, the schema and the golden set as a file
 Dockerfile         the image: dependencies, then code, then the notices
