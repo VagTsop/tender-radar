@@ -556,6 +556,88 @@ into an image that serves an API and nothing else. It is keyed by id rather
 than by position, so a passage inserted into the middle of `faq.json` cannot
 silently shift every answer.
 
+## Reading the documents
+
+The search above works over 54 hand-curated passages. This reads the documents
+themselves — 64 PDFs, 2,815 pages, 18 notices — and is the «μία φορά» flow the
+lecture describes: documents in, vectors stored, and answering never opens a
+PDF again.
+
+```bash
+python search/ingest.py --estimate        # 12,123 chunks, no embedding
+python search/ingest.py                   # all of it, resumable
+python search/ingest.py 628490-2026       # one notice
+python search/search_docs.py "τι εγγυητική ζητάει;" --buyer ΛΕΒΑΔΕΩΝ
+```
+
+### Five decisions, each measured rather than assumed
+
+**Format.** PDF only. The corpus holds 64 PDFs and not one Word file, because
+Greek contracting authorities publish PDF, so there is no `read_docx` here.
+1.8% of pages carry almost no text and are probably scans.
+
+**Cleaning.** 265 hyphenated line breaks (`αποκλει-\nστικά`), 21 header lines
+repeated on every page, and tables of contents whose leader dots make them look
+like clauses. All three are removed. Two things the lecture warns about turned
+out not to apply: a scan of 413,564 characters found **zero** decomposed
+accents, so NFC normalisation has nothing to do here, and the page-number
+pattern needed widening — Greek tenders write «Σελίδα 6» as often as the
+lecture's «Σελίδα 6 από 8».
+
+**Chunk size: 800, overlap 250.** The size is the lecture's. The overlap is not,
+and the reason is a measurement: a clause here runs to a median of 385
+characters, but **30% of them pass 1,500**. Those long ones — selection
+criteria, technical specifications, exactly what a screening needs — are split
+whatever size is chosen, so the overlap is what keeps the halves joined. 250 is
+the smallest that carries two full sentences of Greek legal prose.
+
+| size / overlap | chunks | mean length | hours to embed |
+|---|---|---|---|
+| **800 / 250** | **12,123** | **648** | **2.6** |
+| 1200 / 300 | 8,144 | 944 | 1.8 |
+| 1500 / 400 | 6,692 | 1,169 | 1.4 |
+| 2000 / 400 | 5,060 | 1,471 | 1.1 |
+
+**Metadata: notice, file, page, buyer, CPV.** The first three are the citation.
+The last two are filters, and they are not decoration: two passages in this
+corpus are identical character for character and belong to different
+municipalities, because Greek tenders are built from one official template. No
+amount of similarity can tell them apart — `--buyer` can.
+
+The buyer is resolved properly rather than guessed. A TED notice lists several
+organisations and a contact person; `ContractingParty` points at an id such as
+`ORG-0001` and the `Organizations` section maps it to a name. Only
+`Company > PartyName > Name` is read, so the contact person — a private
+individual — never enters the index. All 18 notices resolve.
+
+**Updating: by notice, not by file.** The lecture deletes a document's old
+chunks by file name before re-adding it. A Greek tender is amended by
+publishing a *further* document, and this corpus already holds one «Αίτημα
+διευκρινίσεων», so the unit that goes stale is the notice.
+
+That clarification earns its place. Asked what certifications 641905-2026
+requires, the top passage is the authority answering a bidder: the tender says
+ISO 27001:**2022** in one article and 27001:**2013** in another, the 2013
+edition **was withdrawn and its certificates ceased to be valid on 31/10/2025**,
+and the 2013 reference is confirmed as an error. A system that indexed only the
+original tender would state a requirement that had been corrected in public.
+
+### No Chroma, and this time not by choice
+
+`build_index.py` argued against chromadb for 54 passages. At 12,123 the
+argument would have gone the other way — except chromadb requires onnxruntime,
+which publishes no wheel for this project's Python and therefore does not
+install at all. The same dependency weight, in a harder form.
+
+`store.py` does what Chroma would for a corpus this size: one array, one dot
+product against all of it. Vectors are normalised on the way in, so the dot
+product *is* the cosine. At 12,000 × 1,024 that is 12M multiply-adds, which
+numpy does in milliseconds. What is given up is concurrent writers and a corpus
+larger than memory; at 50 MB and one writer, neither is true yet.
+
+The same trap caught pymupdf: version 2.x pulls `pymupdf4llm`, which pulls
+onnxruntime in turn, so the dependency is held below 2.0.
+
 ## Layout
 
 ```
@@ -566,8 +648,8 @@ services/llm.py    the model call, with what it cost
 schemas/screen.py  the closed sets the model cannot answer outside of
 routers/screen.py  POST /screen, GET /notices
 run_eval.py        the score over the golden set
-search/            embedding search over the tender documents: passages,
-                   cases, the index, and hit@k
+search/            the FAQ search (passages, cases, index, hit@k) and the
+                   document pipeline: documents.py, ingest.py, store.py
 judge.py           the expensive check, for the one thing rules cannot grade
 tests/             the parser, the schema and the golden set as a file
 Dockerfile         the image: dependencies, then code, then the notices

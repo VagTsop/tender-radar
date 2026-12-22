@@ -10,6 +10,15 @@ dependencies = [
     "pydantic-settings>=2.16.3",
     "pypdf>=6.1.1",
     "python-dotenv>=1.2.4",
+    # The document side. pymupdf reads the tender PDFs, numpy holds the
+    # vectors: chromadb, which the lecture uses, needs onnxruntime, and
+    # onnxruntime publishes no wheel for this project's Python.
+    #
+    # Held below 2.0 for the same reason: pymupdf 2.x pulls pymupdf4llm, which
+    # pulls onnxruntime in turn. The 1.x line reads a PDF page and asks for
+    # nothing else, which is all this project wants from it.
+    "pymupdf>=1.28.2,<2.0",
+    "numpy>=2.5.5",
 ]
 
 # Test-only. A deployment does not need them, which is why they are a group.
