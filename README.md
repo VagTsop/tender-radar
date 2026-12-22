@@ -499,23 +499,34 @@ which is a defect in a published Greek tender that the index now has on record.
 
 ### What hit@k does not measure
 
-An audit of the 54 passages against their own topics found **five whose answer
-does not discuss the topic its question asks about**. The extractor takes 820
-characters around a keyword match, and sometimes the keyword appears in a
-clause about something else — a passage filed under certifications that is
-really about consortium arrangements, one under contract terms that is about
-relying on a third party's capacity.
+An audit of the 54 passages against their own topics flagged five whose answer
+seemed not to discuss the topic its question asks about. Two of the five were
+the audit's own fault: «Τεχνική και επαγγελματική ικανότητα» is a selection
+criterion, and the word list checking that category simply lacked the word
+ικανότητα. Three were real, and a stricter check found a fourth:
 
-One of the five, TR34, is the expected answer of an easy case that both models
-return first. So that case counts as a hit at hit@1 and hit@3 while the
-retrieved passage cannot answer the question asked. **hit@k measures whether
-the right passage was found, not whether it holds the answer.** The real
-answer rate is therefore below the 92% above, by at least that one case.
+| | was | is |
+|---|---|---|
+| TR34 | a rule about consortia, filed under certifications | the six standards the hospital actually requires |
+| TR35 | third-party capacity, filed under contract terms | the contract's duration, and its question rewritten to ask for it |
+| TR46 | ESPA capacity and then contact details | the ISO 9001 clause from the other PDF of that notice |
+| TR10 | cut mid-word, starting «στοποιητικών» | the clause listing ISO 9001, 45001 and 27001 |
 
-This is a chunking defect, not a retrieval one, and it is the next thing to
-fix: match the window to the clause rather than to a character count. It is
-recorded here rather than quietly corrected because a number whose limits are
-not stated is worth less than a smaller number whose limits are.
+Each kept its id, so the 25 cases that name them stay valid. **Not one number
+moved.** Both models score exactly what they scored before: 23/25 and 20/25 at
+hit@3. The index previously held four passages that could not answer the
+question they were filed against, and the metric never noticed — because
+**hit@k measures whether the right passage was found, not whether it holds the
+answer.** Repairing them improved the search and earned no credit, which is the
+clearest statement of what the number is blind to.
+
+Two of the repairs also put standards into the index that were not in it
+before: ISO 45001 for workplace safety and ISO 37001 for anti-bribery appeared
+nowhere across 54 passages until TR10 and TR34 were re-cut.
+
+`search/check_faq.py` is the check that would have caught all four. It asserts
+that every answer uses its topic's vocabulary, is long enough to be a clause,
+and starts where a clause or list item starts. Run it before building the index.
 
 ### The template problem
 
