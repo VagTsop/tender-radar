@@ -19,7 +19,13 @@ from litellm import embedding  # noqa: E402
 
 # Local by default: the index is built once and the project has no reason to
 # send 54 passages of public procurement text to a paid provider to do it.
-EMBED_MODEL = os.getenv("EMBED_MODEL", "ollama/embeddinggemma")
+#
+# bge-m3 rather than the course's embeddinggemma, because it was measured and
+# the gap was not small: 15/15 against 11/15 on hit@1 over the same cases. It
+# answers a question that names both a municipality and a topic, and it reads
+# greeklish, neither of which embeddinggemma manages here. It costs twice the
+# time to index, which for 54 passages built once is nothing.
+EMBED_MODEL = os.getenv("EMBED_MODEL", "ollama/bge-m3")
 
 FAQ = HERE / "faq.json"
 CASES = HERE / "search_cases.json"

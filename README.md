@@ -379,8 +379,8 @@ because reading them means retrieval, and retrieval means an index.
 ```
 54 passages   3 topics from each of the 18 notices that has a main document
 15 cases      including one in English and one in greeklish
-hit@1  11/15 = 73%
-hit@3  14/15 = 93%
+hit@1  15/15 = 100% with bge-m3, 11/15 = 73% with embeddinggemma
+hit@3  15/15 = 100% with bge-m3, 14/15 = 93% with embeddinggemma
 ```
 
 Every passage carries the file and the page it was lifted from, so an answer
@@ -394,7 +394,7 @@ The fifteen cases deliberately avoid the wording in the index. They ask for
 where it says *τρόπος πληρωμής*. A case that reuses the indexed phrasing
 measures string matching and reports it as meaning.
 
-### Where it fails, and why that is the interesting part
+### Where embeddinggemma fails, and why that is the interesting part
 
 The one outright miss is the greeklish question, which is what the lecture
 predicts. The scores say more than the miss does: for `ti eggyitiki zitaei o
@@ -412,6 +412,48 @@ both. Three of the four hit@1 misses are this same shape.
 English, by contrast, works perfectly: *What quality certifications does the
 Aspropyrgos tender require?* returns the Greek passage first. Crossing
 languages is easy for this model; crossing scripts is not.
+
+### A second model, and what it says about the test set
+
+The optional exercise is to try another embedding model. It was not a small
+difference.
+
+| | hit@1 | hit@3 | dimensions | time |
+|---|---|---|---|---|
+| embeddinggemma | 11/15 = 73% | 14/15 = 93% | 768 | 35s |
+| bge-m3 | **15/15 = 100%** | **15/15 = 100%** | 1024 | 69s |
+
+bge-m3 fixes precisely the four cases diagnosed above: the three that wanted a
+municipality and a topic at once, and the greeklish one. On the greeklish
+question the two models look like this:
+
+```
+embeddinggemma   0.228  0.213  0.202    gap 0.015, three unrelated passages
+bge-m3           0.373  0.343  0.311    gap 0.030, the right one first
+```
+
+The second and third places are the tell. bge-m3 returns the right passage,
+then the same municipality on a different topic, then the same topic at a
+different municipality — it has understood both halves of the question from
+Latin letters. embeddinggemma returns three passages related to neither, at
+scores so close together that it is choosing almost at random.
+
+The honest reading of 15/15 is not that bge-m3 is perfect. It is that **these
+fifteen cases no longer tell the two models apart**, and a test set that
+everything passes has stopped being a measurement. The next set needs
+questions that are harder than these: two notices that share a template and
+differ in one clause, a question whose answer is split across two passages,
+a figure that appears twice in a document with and without VAT.
+
+Two days ago an evaluation here sat at 141/141 while a defect hid behind it.
+A perfect score is a reason to write harder cases, not to stop.
+
+So `EMBED_MODEL` now defaults to bge-m3, measured rather than assumed, and
+`--model` still runs the course's:
+
+```bash
+python eval_search.py --model ollama/embeddinggemma
+```
 
 ### The template problem
 
