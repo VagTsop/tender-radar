@@ -5,7 +5,7 @@
     "min": 20000,
     "max": 500000
   },
-  "certifications": ["ISO 9001"],
+  "certifications": ["ISO 9001:2015"],
   "countries": ["GR"],
   "languages": ["el", "en"],
   "min_days_to_deadline": 10
