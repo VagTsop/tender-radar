@@ -280,6 +280,49 @@ example is not free. And the defect was latent for days: the same prompt scored
 141/141 that morning. Three runs of a ten-case set is a sample, and it did not
 catch this until the model's own drift stopped hiding it.
 
+### A rule that said what the answer was not
+
+One case failed every single run, and five repeats confirmed it was not
+variance. The model read the notice correctly — right budget, right deadline,
+right CPV — found exactly one blocker, six days against a minimum of ten, and
+answered «δεν ταιριάζει» where the rules say «χρειάζεται έλεγχο». Every fact
+right, the label wrong.
+
+Rule 1 was the cause. It read: a blocker means the verdict «δεν μπορεί να είναι
+ταιριάζει». That says what the answer is not and leaves the model to choose
+between the remaining two — and the phrase «δεν μπορεί να είναι ταιριάζει» is,
+word for word, «δεν ταιριάζει». The rule naming the right verdict was three
+lines further down and never got read.
+
+The obvious repair made things worse, which is the part worth recording. Rule 1
+was rewritten to spell the mapping out — empty list means fits, a blocker from
+rules 2, 3 or 6 means does not fit, rules 4 or 5 mean needs review. The failing
+case went to five of five, and a case that had always passed went to one of
+five, because naming rule 6 sends the model hunting for a certification to
+deny on. Putting the comparison inside rule 6 left both at one of five. A single
+line about held certifications among the clarifications left them at two and
+three. Every variant that mentioned certifications made the model find
+certifications — the same trap as the example sentence above, in a new place.
+
+What finally worked said nothing new at all. Rule 1 now points back to the rule
+that produced the blocker, which already names the verdict, and the model
+follows the pointer.
+
+### A profile too vague to compare against
+
+The case that kept breaking under those attempts turned out not to be a prompt
+problem. Its notice requires «ISO 9001:2015 Σύστημα Διαχείρισης Ποιότητας με
+πεδίο εφαρμογής προμήθεια, εγκατάσταση και υποστήριξη πληροφοριακών
+συστημάτων», and the profile said «ISO 9001» — no edition, no scope. Reading
+that as not demonstrably covering the requirement is a defensible answer to an
+underspecified question, and the golden set had simply assumed the generous
+reading.
+
+A real certificate names its edition, so now the profile does too. Both cases
+pass five of five, and the judgement score reads 23/23 in three runs of four
+against 22/23 before, where the one case failed every time. The lesson is not
+about prompting: a test set cannot settle a comparison the data leaves open.
+
 ### What caching cost, and what Greek costs
 
 The prompt splits in two without being arranged to: the rules and the three
