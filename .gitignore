@@ -21,3 +21,6 @@ venv/
 .vscode/
 Thumbs.db
 desktop.ini
+
+# Built by search/build_index.py from faq.json; rebuildable, and large.
+search/index.json
