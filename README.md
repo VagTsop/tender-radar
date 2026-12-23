@@ -641,6 +641,16 @@ the smallest that carries two full sentences of Greek legal prose.
 | 1500 / 400 | 6,692 | 1,169 | 1.4 |
 | 2000 / 400 | 5,060 | 1,471 | 1.1 |
 
+The estimate was 5.5 hours at bge-m3's measured rate. The run took **26.2**,
+and the gap is worth recording because it was not the corpus. Sixteen of the
+seventeen notices embedded at 0.57 to 0.75 chunks a second, exactly as
+measured, and together they took **4.9 hours**. One notice, 630704-2026, took
+**21.3 hours for 532 chunks** — a hundredth of that rate. Its chunks are
+ordinary: median 670 characters against 673 for the rest, longest 1,536
+against 2,932. Nothing in the text explains it, so the cause was the machine
+rather than the data, which is the kind of thing an estimate cannot cover and
+a resumable run can survive.
+
 **Metadata: notice, file, page, buyer, CPV.** The first three are the citation.
 The last two are filters, and they are not decoration: two passages in this
 corpus are identical character for character and belong to different
